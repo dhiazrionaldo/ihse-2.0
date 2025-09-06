@@ -1,0 +1,319 @@
+﻿@{
+	ViewData["Title"] = "Fire Protection Readiness";
+	Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div id="dashboardEquipment">
+	<div id="printContent">
+		<div class="row x_panel" style="margin:0px; margin-top:8px; margin-bottom:8px; border-radius:8px;">
+			<div class="col-md-6 col-sm-12 col-xs-12">
+				<h4 class="text-uppercase"><i class="glyphicon glyphicon-stats" style="color:#dc3545;"></i> I-HSE Summary</h4>
+			</div>
+		</div>
+		<div class="x_panel" style="margin-top:10px; border-radius:12px;">
+			<div class="x_title">
+				<div class="row">
+					<div class="col-md-8 col-sm—8 col-xs-8">
+						
+					</div>
+					<div class="title_right col-md-4 col-sm-4 col-xs-4">
+						<div style="padding-right:0%;" class=" pull-right">
+							<button id="print" class="btn btn-default no-print mobile-hide" style="position:relative; right:0; margin-right:20px; margin-top:15px;"><i class="glyphicon glyphicon-print"></i>   Print</button>
+						</div>
+
+					</div>
+				</div>
+				<div class="clearfix"></div>
+
+			</div>
+
+			<div class="x_content">
+				<div class="row">
+					<div class="chartRadar col-md-5 col-sm-5 col-xs-6">
+						<div style="align-items:center;">
+							<div class="chart-container">
+								<canvas id="totalChartRadar"></canvas>
+							</div>
+						</div>
+					</div>
+					<div class="chartDoughnut col-md-4 col-sm-4 col-xs-6">
+						<div style="width:100%; align-items:center;">
+							<div class="chart-container" style="position: relative">
+								<canvas id="totalChartDough"></canvas>
+							</div>
+						</div>
+					</div>
+					<div class="col-md-3 col-sm-3 col-xs-12">
+						<h5>Summary Score Status</h5>
+						<div data-bind="foreach: sumList">
+							<div class="progress" data-bind="style: {'background-color': colorSub() }" style="border-radius: 10px;">
+								<div class="progress-bar"
+									 role="progressbar"
+									 data-bind="style: { width: (((count()/total())*100) + '%'), 'background-color': colorMain() }, text: (count() + ' / ' + total())"
+									 aria-valuemin="0"
+									 aria-valuemax="100"
+									 style="border-radius: 10px;"></div>
+								<div data-bind="text: (count() + ' / ' + total())" style="margin-left:2px;"></div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="x_panel" style="border-radius:12px; background-color: white;">
+		<div class="x_content">
+			<div class="row">
+				<div class="col-xs-12" style="padding:0;">
+					<div class="x_title">
+						<h4><b>INCIDENT REPORT SUMMARY</b></h4>
+					</div>
+					<div class="x_content">
+						<div class="col-md-6 col-xs-12">
+							<div class="x_panel" style="border-radius: 12px; background-color: white;">
+								<div class="col-6">
+									<h5><b>In Progress</b></h5>
+									<div data-bind="foreach: summaryIncident">
+										<div style="display: flex;">
+											<span style="margin-right: 10px;" data-bind="text: terminal"></span>
+											<div class="progress" style="display: inline-block; border-radius: 10px; width: 100%;">
+												<div class="progress-bar"
+													 role="progressbar"
+													 data-bind="style: { width: (Math.round((inProgress() / total()) * 100) + '%'), 'background-color': '#73879C' }, text: (inProgress() + ' / ' + total())"
+													 aria-valuemin="0"
+													 aria-valuemax="100"
+													 style="border-radius: 10px;"></div>
+												<div data-bind="text: (inProgress() + ' / ' + total())" style="margin-left: 2px;"></div>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="col-md-6 col-xs-12">
+							<div class="x_panel" style="border-radius: 12px; background-color: white;">
+								<div class="col-6">
+									<h5><b>Closed</b></h5>
+									<div data-bind="foreach: summaryIncident">
+										<div style="display: flex;">
+											<span style="margin-right: 10px;" data-bind="text: terminal"></span>
+											<div class="progress" style="display: inline-block; border-radius: 10px; width: 100%;">
+												<div class="progress-bar"
+													 role="progressbar"
+													 data-bind="style: { width: (Math.round((closed() / total()) * 100) + '%'), 'background-color': '#73879C' }, text: (closed() + ' / ' + total())"
+													 aria-valuemin="0"
+													 aria-valuemax="100"
+													 style="border-radius: 10px;"></div>
+												<div data-bind="text: (closed() + ' / ' + total())" style="margin-left: 2px;"></div>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="x_panel" style="border-radius:12px; background-color: white;">
+		<div class="x_content">
+			<div class="row">
+				<div class="col-xs-12" style="padding:0;">
+					<div class="x_title">
+						<h4><b>EQUIPMENT DAMAGE REPORT SUMMARY</b></h4>
+					</div>
+					<div class="x_content">
+						<div class="col-md-6 col-xs-12">
+							<div class="x_panel" style="border-radius: 12px; background-color: white;">
+								<div class="col-6">
+									<h5><b>In Progress</b></h5>
+									<div data-bind="foreach: summaryEquipmentDamage">
+										<div style="display: flex;">
+											<span style="margin-right: 10px;" data-bind="text: terminal"></span>
+											<div class="progress" style="display: inline-block; border-radius: 10px; width: 100%;">
+												<div class="progress-bar"
+													 role="progressbar"
+													 data-bind="style: { width: (Math.round((inProgress() / total()) * 100) + '%'), 'background-color': '#73879C' }, text: (inProgress() + ' / ' + total())"
+													 aria-valuemin="0"
+													 aria-valuemax="100"
+													 style="border-radius: 10px;"></div>
+												<div data-bind="text: (inProgress() + ' / ' + total())" style="margin-left: 2px;"></div>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="col-md-6 col-xs-12">
+							<div class="x_panel" style="border-radius: 12px; background-color: white;">
+								<div class="col-6">
+									<h5><b>Closed</b></h5>
+									<div data-bind="foreach: summaryEquipmentDamage">
+										<div style="display: flex;">
+											<span style="margin-right: 10px;" data-bind="text: terminal"></span>
+											<div class="progress" style="display: inline-block; border-radius: 10px; width: 100%;">
+												<div class="progress-bar"
+													 role="progressbar"
+													 data-bind="style: { width: (Math.round((closed() / total()) * 100) + '%'), 'background-color': '#73879C' }, text: (closed() + ' / ' + total())"
+													 aria-valuemin="0"
+													 aria-valuemax="100"
+													 style="border-radius: 10px;"></div>
+												<div data-bind="text: (closed() + ' / ' + total())" style="margin-left: 2px;"></div>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="x_panel" style="border-radius:12px; background-color: white;">
+		<div class="x_content">
+			<div class="row">
+				<div class="col-xs-12" style="padding:0;">
+					<div class="x_title">
+						<h4><b>UNSAFE ACT OR CONDITION REPORT SUMMARY</b></h4>
+					</div>
+					<div class="x_content">
+						<div class="col-md-6 col-xs-12">
+							<div class="x_panel" style="border-radius: 12px; background-color: white;">
+								<div class="col-6">
+									<h5><b>In Progress</b></h5>
+									<div data-bind="foreach: summaryUnsafeActCondition">
+										<div style="display: flex;">
+											<span style="margin-right: 10px;" data-bind="text: terminal"></span>
+											<div class="progress" style="display: inline-block; border-radius: 10px; width: 100%;">
+												<div class="progress-bar"
+													 role="progressbar"
+													 data-bind="style: { width: (Math.round((inProgress() / total()) * 100) + '%'), 'background-color': '#73879C' }, text: (inProgress() + ' / ' + total())"
+													 aria-valuemin="0"
+													 aria-valuemax="100"
+													 style="border-radius: 10px;"></div>
+												<div data-bind="text: (inProgress() + ' / ' + total())" style="margin-left: 2px;"></div>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="col-md-6 col-xs-12">
+							<div class="x_panel" style="border-radius: 12px; background-color: white;">
+								<div class="col-6">
+									<h5><b>Closed</b></h5>
+									<div data-bind="foreach: summaryUnsafeActCondition">
+										<div style="display: flex;">
+											<span style="margin-right: 10px;" data-bind="text: terminal"></span>
+											<div class="progress" style="display: inline-block; border-radius: 10px; width: 100%;">
+												<div class="progress-bar"
+													 role="progressbar"
+													 data-bind="style: { width: (Math.round((closed() / total()) * 100) + '%'), 'background-color': '#73879C' }, text: (closed() + ' / ' + total())"
+													 aria-valuemin="0"
+													 aria-valuemax="100"
+													 style="border-radius: 10px;"></div>
+												<div data-bind="text: (closed() + ' / ' + total())" style="margin-left: 2px;"></div>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="x_panel tableDiv" style="border-radius:12px; background-color: white; overflow-x:auto;">
+		<div class="no-print mobile-hide" style="margin-top:0%;">
+			<h4>Total Information</h4>
+			<table id="equipmentDashboardTable" style="border: 0;" class="table table-borderless dt-responsive text-nowrap">
+				<thead style="border: 0;">
+					<tr style="background-color:#2A3F54; color:white;">
+						<th>Tag Number</th>
+						<th>Category Name</th>
+						<th>Equipment Name</th>
+						<th>Total Score</th>
+						<th>Validation Date</th>
+						<th>Validation By</th>
+					</tr>
+				</thead>
+				<tbody data-bind="foreach: list" style="border: 0;">
+					<tr>
+						<td>
+							<a data-bind="text: tagNumber, attr: { href: url }"></a>
+						</td>
+						<td>
+							<span data-bind="text: categoryName"></span>
+						</td>
+						<td>
+							<span data-bind="text: equipmentName"></span>
+						</td>
+						@*<td>
+						<div style="background-color:red;width:20px;height:20px;margin-bottom:10px;border-radius:50%"></div>
+						</td>*@
+						<td>
+							<span data-bind="text: percentage, style : {'background-color': percentage(), 'color': percentage()}"></span>
+						</td>
+						<td>
+							<span data-bind="text: validateAt"></span>
+						</td>
+						<td>
+							<span data-bind="text: validateBy"></span>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+
+		<div class="print-only">
+			<h4>Total Information</h4>
+			<table class="table table-responsive table-striped">
+				<thead>
+					<tr class="tableHeader">
+						<th>Tag Number</th>
+						<th>Category Name</th>
+						<th>Equipment Name</th>
+						<th>Total Score</th>
+						<th>Validation Date</th>
+						<th>Validation By</th>
+					</tr>
+				</thead>
+				<tbody data-bind="foreach: list">
+					<tr>
+						<td>
+							<span data-bind="text: tagNumber"></span>
+						</td>
+						<td>
+							<span data-bind="text: categoryName"></span>
+						</td>
+						<td>
+							<a href="@Url.Action("HistoryEquipment","Home")" data-bind="text: equipmentName"></a>
+						</td>
+						<td>
+							<span data-bind="text: percentage, style : {'background-color': percentage(), 'color': percentage()}"></span>
+						</td>
+						<td>
+							<span data-bind="text: validateAt"></span>
+						</td>
+						<td>
+							<span data-bind="text: validateBy"></span>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+	</div>
+</div>
+
+@section Scripts{
+	<script src="~/js/fpr.equipment.dashboard.js"></script>
+	<script src="https://cdn.datatables.net/searchpanes/2.2.0/js/dataTables.searchPanes.min.js"></script>
+	<script src="https://cdn.datatables.net/select/1.7.0/js/dataTables.select.min.js"></script>
+}

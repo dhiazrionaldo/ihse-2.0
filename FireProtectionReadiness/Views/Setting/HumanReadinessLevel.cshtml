@@ -1,0 +1,64 @@
+﻿
+@{
+    ViewData["Title"] = "Human Readiness Level";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div id="HumanReadinessLevel">
+    <div class="left_col" role="main" style="background: none !important;">
+        <br />
+        <div class="row" style="margin-bottom:1%">
+            <div class="col-md-8 col-sm-8 col-xs-8" id="statistic">
+                <h2>Human Readiness Level</h2>
+
+            </div>
+        </div>
+        
+        <div class="row">
+
+            <div class="col-md-12 col-sm-12 col-xs-12" id="table">
+                <div class="x_panel">                    
+                    <div class="x_content">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>No</th>
+                                    <th>Level</th>
+                                    <th>Threshold</th>
+                                    <th style="text-align:right;"></th>
+                                </tr>
+                            </thead>
+                            <tbody data-bind="foreach: list">
+                                <tr>
+                                    <td style="vertical-align:middle;">
+                                        <label data-bind="text: ($index() + 1)"></label>
+                                    </td>
+                                    <td style="vertical-align:middle;">
+                                        <span data-bind="text: level"></span>
+                                    </td>
+                                    <td style="vertical-align:middle;">
+                                        <span data-bind="text: threshold, hidden: edit"></span>
+                                        <input data-bind="value: threshold, visible: edit">
+                                    </td>
+                                    <td style="text-align:right;">
+                                        <button class="btn" title="Save" data-bind="click: $parent.saveLevel, visible: edit"><i class="fa fa-check"></i></button>
+                                        <button class="btn" title="Edit" data-bind="click: $parent.editLevel, visible: id"><i class="fa fa-pencil"></i></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="colorpicker dropdown-menu colorpicker-right colorpicker-hidden" style="left: 755px; top: 695.42px;"><div class="colorpicker-saturation" style="background-color: rgb(0, 41, 255);"><i style="left: 59.7px; top: 19.21px;"><b></b></i></div><div class="colorpicker-hue"><i style="top: 36.04px;"></i></div><div class="colorpicker-alpha" style="background-color: rgb(83, 103, 206);"><i style="top: 0px;"></i></div><div class="colorpicker-color" style="background-color: rgb(83, 103, 206);"><div style="background-color: rgb(83, 103, 206);"></div></div><div class="colorpicker-selectors"></div></div>
+
+</div>
+
+@section Scripts{
+    
+    <script src="~/js/ifrs.master.humanreadinesslevel.js"></script>
+
+}

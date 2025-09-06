@@ -1,0 +1,46 @@
+﻿@model string
+@{
+    ViewData["Title"] = "CreateRole";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div id="masterrole">
+    <div class="left_col" role="main" style="background: none !important;">
+        <br />
+        <div class="row" style="margin-bottom:1%">
+            <div class="col-md-8 col-sm-8 col-xs-8" id="statistic">
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12 col-sm-12 col-xs-12">
+                <div class="x_panel">
+                    <div class="x_title">
+                        <h2>Create Role</h2>
+                        <ul class="nav navbar-right panel_toolbox">
+                            <a class="btn btn-success" href="@Url.Action("RoleBase", "Setting")" class="btn btn-secondary" style="float:right;"> Back</a>
+                        </ul>
+                        <div class="clearfix"></div>
+                    </div>
+                    <div class="x_content">
+                        <div class="row">
+                            <div class="table-responsive">
+                                <table class="table table-striped jambo_table bulk_action">
+                                    <div asp-validation-summary="All" class="text-danger"></div>
+
+                                    <form asp-action="CreateRole" method="post">
+                                        <div class="form-group">
+                                            <label for="name"> Role Name:</label>
+                                            <input name="name" class="form-control" />
+                                        </div>
+                                        <button type="submit" class="btn btn-primary">Create</button>
+                                    </form>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

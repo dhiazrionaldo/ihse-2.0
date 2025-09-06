@@ -1,0 +1,155 @@
+﻿
+@{
+	ViewData["Title"] = "Master Setting";
+	Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@section Scripts{
+	<script src="~/js/ifrs.master.location.js"></script>
+
+}
+<div id="masterlocation">
+	<div class="left_col" role="main" style="background: none !important;">
+		<div class="row x_panel text-uppercase" style="margin:0px; margin-top:8px; margin-bottom:8px; border-radius:12px;">
+			<div class="col-xs-12">
+				<h4><i class="glyphicon glyphicon-cog" style="color:#286090;"></i> I-HSE Master</h4>
+			</div>
+		</div>
+		<br />
+		<div class="row" style="margin-bottom:1%">
+			<div class="col-md-8 col-sm-8 col-xs-8" id="statistic">
+				<h2 style="color: white;"></h2>
+
+			</div>
+			<div class="col-md-4 col-sm-4 col-xs-4" style="padding-top: 1%">
+				<button  class="btn btn-success" data-toggle="modal" data-target="#myModal" style="float:right;"><i class="glyphicon glyphicon-plus"></i> Add Data</button>
+			</div>
+		</div>
+
+
+		<div class="row">
+
+			<div class="col-md-12 col-sm-12 col-xs-12" id="table">
+				<div class="x_panel">
+					<div class="x_title">
+						<div class="col-md-7 col-sm-7 col-xs-12">
+							<h2>Location Information </h2>
+						</div>
+						<div class="col-md-3 col-sm-3 col-xs-12 form-group pull-right top_search">
+							<div class="input-group">
+								<input data-bind="value :$root.keyword" type="text" class="form-control" placeholder="Search for...">
+								<span class="input-group-btn">
+									<button style="margin-top:0px" class="btn btn-default" type="button" data-bind="click:getLocationList">Go!</button>
+								</span>
+							</div>
+						</div>
+						<div class="clearfix"></div>
+					</div>
+					<div class="x_content">
+						<table class="table" id="example">
+							<thead>
+								<tr>
+									<th>Location Name</th>
+									<th>Location Code</th>
+									<th>Location Type</th>
+									<th style="text-align:right;"></th>
+								</tr>
+							</thead>
+							<tbody data-bind="foreach: locationLists">
+								<tr>
+									<td style="vertical-align:middle;">
+										<label disabled="disabled" data-bind="text: locationName"></label>
+									</td>
+									<td style="vertical-align:middle;">
+										<input disabled="disabled" data-bind="value: locationCode, enable: edit">
+									</td>
+									<td style="vertical-align:middle;">
+										<select class="form-control" data-bind="value: locationType , enable: edit">
+											<option value="Location">Location</option>
+											<option value="Area">Area</option>
+											<option value="Service">Service</option>
+										</select>
+									</td>
+									<td style="text-align:right;">
+
+										<button class="btn" id="deleteLocation" data-bind="click: $parent.deleteLocation" title="Delete"><i class="fa fa-close"></i></button>
+										<button class="btn" id="editLocation" data-bind="click: $parent.editLocation" title="Edit"><i class="fa fa-pencil"></i></button>
+
+									</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+				</div>
+			</div>
+		</div>
+
+	</div>
+	<!-- Modal -->
+	<div class="modal" id="myModal" style="overflow:hidden">
+		<div class="modal-dialog">
+			<div class="modal-content">
+
+				<!-- Modal Header -->
+				<div class="modal-header">
+					<div>
+						<h4 class="col-md-9 col-sm-9 col-xs-9">Input New Data </h4>
+						<button type="button" class="col-md-2 col-sm-2 col-xs-2 pull-right close" data-dismiss="modal" style="text-align: right;">&times;</button>
+					</div>
+				</div>
+
+				<!-- Modal body -->
+				<div class="modal-body" style="overflow-y: auto;">
+					<div class="form-group ">
+						<div class="col-md-12 col-sm-12 col-xs-12">
+							<label class="col-md-5 col-sm-5 col-xs-5">Location Name</label>
+							<label class="col-md-1 col-sm-1 col-xs-1">:</label>
+							<input data-bind="value:$root.newLocationName" class="col-md-6 col-sm-6 col-xs-6" type="text" name="Name">
+						</div>
+					</div>
+					<br />
+					<div class="form-group ">
+						<div class="col-md-12 col-sm-12 col-xs-12">
+							<label class="col-md-5 col-sm-5 col-xs-5">Location Code</label>
+							<label class="col-md-1 col-sm-1 col-xs-1">:</label>
+							<input data-bind="value:$root.newLocationCode" class="col-md-6 col-sm-6 col-xs-6" maxlength="4">
+						</div>
+					</div>
+					<br />
+					<div class="form-group ">
+						<div class="col-md-12 col-sm-12 col-xs-12">
+							<label class="col-md-5 col-sm-5 col-xs-5">Location Type</label>
+							<label class="col-md-1 col-sm-1 col-xs-1">:</label>
+							<select data-bind="value :$root.newLocationType " style="padding-left:0px;border:1px solid #73879c" class="col-md-6 col-sm-6 col-xs-6" type="text" name="">
+								<option value="1">Location</option>
+								<option value="2">Area</option>
+								<option value="3">Service</option>
+							</select>
+						</div>
+					</div>
+					<div class="form-group ">
+						<div class="col-md-12 col-sm-12 col-xs-12">
+							<label class="col-md-5 col-sm-5 col-xs-5">Terminal</label>
+							<label class="col-md-1 col-sm-1 col-xs-1">:</label>
+							<select data-bind="value :$root.newTerminalId " style="padding-left:0px;border:1px solid #73879c" class="col-md-6 col-sm-6 col-xs-6" type="text" name="terminal">
+								<option value="1">Sekong</option>
+								<option value="2">Tuban</option>
+								<option value="3">Sambu</option>
+								<option value="4">Uban</option>
+								<option value="5">Kotabaru</option>
+								<option value="6">Baubau</option>
+							</select>
+						</div>
+					</div>
+					<br />
+				</div>
+
+				<!-- Modal footer -->
+				<div class="modal-footer">
+					<button type="submit" data-bind="click:saveLocation" class="btn btn-success">Submit</button>
+				</div>
+
+			</div>
+		</div>
+	</div>
+
+</div>

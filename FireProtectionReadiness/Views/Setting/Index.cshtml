@@ -1,0 +1,165 @@
+﻿
+@{
+    ViewData["Title"] = "Master Setting";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+
+<div class="left_col" role="main" style="background: none !important;">
+    <br />
+    <div class="row" style="margin-bottom:1%">
+        <div class="col-md-6 col-sm-6 col-xs-12" id="statistic">
+            <!-- Single button -->
+            <div class="btn-group" style="width:20em">
+                <button type="button" class="btn btn-default dropdown-toggle pull-left" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" style="text-align:left;">
+                    Fire Equipment Master Setting <span class="caret"></span>
+                </button>
+                <ul class="dropdown-menu" style="width:100%">
+                    <li><a href="@Url.Action("Index","Setting")">Fire Equipment master Setting</a></li>
+                    <li><a href="@Url.Action("Human","Setting")">Fire Human master Setting</a></li>
+                </ul>
+            </div>
+            <h2>Fire Equipment Information</h2>
+        </div>
+    </div>
+
+
+    <div class="row">
+        <div class="col-md-12 col-sm-12 col-xs-12" id="table">
+            <div class="x_panel">
+                <br />
+                <form id="demo-form2" data-parsley-validate class="form-horizontal form-label-left">
+                    <div class="form-group">
+                        <h4 for="equipmentName" class="col-sm-3 control-label" style="text-align: left;">Equipment Code</h4>
+                        <div class="col-sm-3">
+                            <input type="email" class="form-control" id="equipmentName" placeholder="" style="border:none; border-bottom:2px solid #73879c;">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <h4 for="equipmentCode" class="col-sm-3 control-label" style="text-align: left;">Equipment Name</h4>
+                        <div class="col-sm-3">
+                            <input type="email" class="form-control" id="equipmentCode" placeholder="" style="border:none; border-bottom:2px solid #73879c;">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <h4 for="equipmentType" class="col-sm-3 control-label" style="text-align: left;">Equipment Type</h4>
+                        <div class="col-sm-3">
+                            <input type="email" class="form-control" id="equipmentType" placeholder="" style="border:none; border-bottom:2px solid #73879c;">
+                        </div>
+                    </div>
+                </form>
+                <div class="x_title" style="margin-top:3%">
+                    <div class="col-md-9 col-sm-9 col-xs-9">
+                        <h4>Equipment Part List</h4>
+                    </div>
+                    <div class="title_right">
+                        <div class="col-md-2 col-sm-2 col-xs-2 pull-right">
+                            <button class="btn btn-default" data-toggle="modal" data-target="#myModal">Add Equipment Part <i class="glyphicon glyphicon-plus"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="clearfix"></div>
+                </div>
+                <div class="x_content">
+                    <br />
+                    <form id="demo-form2" data-parsley-validate class="form-horizontal form-label-left">
+                        <table class="table">
+                            <thead class="thead-dark">
+                                <tr>
+                                    <th>Equipment Code</th>
+                                    <th>Equipment Name</th>
+                                    <th>Weight</th>
+                                    <th>Last Modified Date</th>
+                                    <th>Last Modified By</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1700067</td>
+                                    <td>Fire Truck</td>
+                                    <td>5.0</td>
+                                    <td>09/01/2019</td>
+                                    <td>Muhammad Farid</td>
+                                </tr>
+                                <tr>
+                                    <td>1700087</td>
+                                    <td>Fire Truck</td>
+                                    <td>5.0</td>
+                                    <td>09/01/2019</td>
+                                    <td>Muhammad Farid</td>
+                                </tr>
+                                <tr>
+                                    <td>1700097</td>
+                                    <td>Fire Truck</td>
+                                    <td>5.0</td>
+                                    <td>09/01/2019</td>
+                                    <td>Muhammad Farid</td>
+                                </tr>
+                                <tr>
+                                    <td>1700107</td>
+                                    <td>Fire Truck</td>
+                                    <td>5.0</td>
+                                    <td>09/01/2019</td>
+                                    <td>Muhammad Farid</td>
+                                </tr>
+                                <tr>
+                                    <td>1700117</td>
+                                    <td>Fire Truck</td>
+                                    <td>5.0</td>
+                                    <td>09/01/2019</td>
+                                    <td>Muhammad Farid</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Modal -->
+<div class="modal" id="myModal">
+    <div class="modal-dialog">
+        <div class="modal-content">
+
+            <!-- Modal Header -->
+            <div class="modal-header">
+                <div>
+                    <h4 class="col-md-9 col-sm-9 col-xs-9">Input Information Detail Here </h4>
+                    <button type="button" class="col-md-2 col-sm-2 col-xs-2 pull-right close" data-dismiss="modal">&times;</button>
+                </div>
+            </div>
+
+            <!-- Modal body -->
+            <div class="modal-body">
+                <div class="form-group ">
+                    <div class="col-md-12 col-sm-12 col-xs-12">
+                        <label class="col-md-3 col-sm-3 col-xs-3">Name : </label>
+                        <input class="col-md-9 col-sm-9 col-xs-9" type="text" name="Name">
+                    </div>
+                </div>
+                <br />
+                <div class="form-group ">
+                    <div class="col-md-12 col-sm-12 col-xs-12">
+                        <label class="col-md-3 col-sm-3 col-xs-3">Category : </label>
+                        <input class="col-md-9 col-sm-9 col-xs-9" type="text" name="Category">
+                    </div>
+                </div>
+                <br />
+                <div class="form-group ">
+                    <div class="col-md-12 col-sm-12 col-xs-12">
+                        <label class="col-md-3 col-sm-3 col-xs-3">File Path : </label>
+                        <input class="col-md-9 col-sm-9 col-xs-9" style="padding:0;" type="file" name="myfile">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal footer -->
+            <div class="modal-footer">
+                <button type="button" class="btn btn-success" data-dismiss="modal">Submit</button>
+            </div>
+
+        </div>
+    </div>
+</div>

@@ -1,0 +1,368 @@
+﻿
+@{
+    ViewData["Title"] = "IncidentReportNew";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+
+	// Get authentication status and role information from server-side code
+	bool isAuthenticated = User.Identity.IsAuthenticated;
+	bool isAdmin = User.IsInRole("admin");
+	bool isUserOrOperator = User.IsInRole("user") || User.IsInRole("operator");
+}
+<div id="fireEquipmentReport" class="">
+	<div class="row x_panel text-uppercase" style="margin:0px; margin-top:8px; margin-bottom:8px; border-radius:12px;">
+		<div class="col-xs-12">
+			<h4><i class="glyphicon glyphicon-list-alt" style="color:#241468;"></i> Incident Report</h4>
+		</div>
+	</div>
+    <div class="col-xs-12" style="padding:0;">
+        <div class="col-sm-4 col-xs-12" style="padding-left:0;">
+			<div class="x_panel text-uppercase" style="border-radius:12px; background-color:white;">
+				<div class="x_content">
+					<h5 style="color:dimgrey; font-weight:700;">In Progress</h5>
+					<h3 data-bind="text: totalInProgress" style="color:dimgrey; font-weight:700;"></h3>
+					<i class="glyphicon glyphicon-list-alt" style="color:#ffc107; position:absolute; right:0; font-size:40px; margin:12px;"></i>
+				</div>
+			</div>
+		</div>
+        <div class="col-sm-4 col-xs-12">
+			<div class="x_panel text-uppercase" style="border-radius:12px; background-color:white;">
+				<div class="x_content">
+					<h5 style="color:dimgrey; font-weight:700;">Close</h5>
+					<h3 data-bind="text: totalClose" style="color:dimgrey; font-weight:700;"></h3>
+					<i class="glyphicon glyphicon-list-alt" style="color:#22c929; position:absolute; right:0; font-size:40px; margin:12px;"></i>
+				</div>
+			</div>
+		</div>
+        <div class="col-sm-4 col-xs-12" style="padding-right:0;">
+			<div class="x_panel text-uppercase" style="border-radius:12px; background-color:white;">
+				<div class="x_content">
+					<h5 style="color:dimgrey; font-weight:700;">Total</h5>
+					<h3 data-bind="text: totalAll" style="color:dimgrey; font-weight:700;"></h3>
+					<i class="glyphicon glyphicon-list-alt" style="color:#4682A9; position:absolute; right:0; font-size:40px; margin:12px;"></i>
+				</div>
+			</div>
+		</div>
+    </div>
+    <div class="x_panel" style="border-radius:12px;">
+        <div class="row">
+            @*<div class="col-md-12 col-sm-12 col-xs-12" id="table">*@
+                <div class="x_content">
+                    <div class="x_title text-uppercase">
+                        <div class="col-md-8 col-sm-8 col-xs-8">
+                            <h5 style="font-weight:bold;">Incident Report Information</h5>
+                        </div>
+                        <div class="title_right">
+						<div class="col-md-4 col-sm-4 col-xs-12 form-group" style="margin: 10px;">
+							<div class="input-group" style="display:block;">
+								<select id="searchLocation" style="width: 75%;" data-bind="value: searchLocationId, event:{ change: function() { showLoading(); getIncidentReportNew(); }}"></select>
+								<button style="margin-top:-6px; margin-left:-5px; height:38px; border-radius:0 25px 25px 0;" class="btn btn-default" type="button" data-bind="click: clearSearchLocation">Clear</button>
+							</div>
+						</div>
+							<div style="padding-right:0%;" class="col-md-4 col-sm-4 col-xs-4 pull-right">
+								<button class="btn btn-success pull-right" id="print"><i class="glyphicon glyphicon-print"></i> Print</button>
+								@if (User.Identity.IsAuthenticated)
+								{
+									@if (User.IsInRole("user") || User.IsInRole("admin") || User.IsInRole("operator"))
+									{
+										<a href="" data-toggle="modal" data-target="#addData" class="btn btn-success pull-right"><i class="glyphicon glyphicon-plus"></i> Add Data</a>
+									}
+								}
+							</div>
+                        </div>
+                        <div class="clearfix"></div>
+                    </div>
+                    <div class="x_content">
+                        @*<form id="demo-form2" data-parsley-validate class="form-horizontal form-label-left">*@
+							<table class="table table-borderless dt-responsive text-nowrap" id="TableFireDamage">
+								<thead style="border: 0;">
+									<tr style="background-color:#2A3F54; color:white;">
+                                        <th style="display:none">Id</th>
+                                        <th style="border-top-left-radius: 12px;">Title</th>
+                                        <th>Report By</th>
+                                        <th style="width: 15px;">Flag Status</th>
+                                        <th>Date</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>                                
+                                <tbody data-bind="foreach: getIncidentReportNewList">
+                                    <tr>
+                                        <td style="display:none;" data-bind="text:Id, value: Id" , id="IdDataTable">
+                                        <td data-bind="text: Title"></td>
+                                        <td data-bind="text: ReportBy"></td>
+                                        <td data-bind="text: FlagStatus() == 0 ? 'In Progress' : 'Close'"></td>
+                                        <td data-bind="dateString: Date, datePattern: 'YYYY-MM-DD'"></td>
+										@*<td>
+
+											@if (User.Identity.IsAuthenticated)
+											{
+											@if (User.IsInRole("admin"))
+												{
+													<a data-bind="click: $parent.DeleteIncidentReportNew" style="float:right; padding-right:10px">
+														<span title="Delete Data" class="btn btn-danger glyphicon glyphicon-trash" aria-hidden="false"></span>
+													</a>
+												}
+											}
+											@if (User.Identity.IsAuthenticated)
+											{
+											@if (User.IsInRole("user") || User.IsInRole("admin") || User.IsInRole("operator"))
+												{
+											<a href="#" data-bind="click : $parent.EditIncidentReportNew" style="float:right; padding-right:10px">
+												<span title="Edit Data" class="btn btn-primary glyphicon glyphicon-pencil" aria-hidden="false"></span>
+											</a>
+												}
+											}
+											<a href="" id="history" data-bind="click: $parent.PreviewHistory" style="float:right; padding-right:10px">
+												<span title="History" class="btn btn-default glyphicon glyphicon-search" aria-hidden="false"></span> 
+											</a>
+											<a href="" id="history" data-bind="click: $parent.PreviewIncidentReportNew" style="float:right; padding-right:10px">
+												<span title="Preview Data" class="btn btn-dark glyphicon glyphicon-eye-open" aria-hidden="false"></span> 
+											</a>
+										</td>*@
+										<td data-bind="html: $root.renderButtons($data)"></td>
+                                    </tr>                              
+                            </table>
+                        @*</form>*@
+                    </div>
+                </div>
+            @*</div>*@
+            <div class="modal fade" id="addData" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+
+                        <div class="modal-header">
+                            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+                            <h4 class="modal-title">New Incident Report</h4>
+                        </div>
+                        <div class="modal-body">
+							<div style="padding: 5px 20px;" data-bind="">
+								<div class="form-group">
+									<label style="margin-top:5px; text-align:left;" class="col-xs-4 control-label">Title</label>
+									<div class="col-xs-8">
+										<input style="margin-top:5px;" data-bind="value: TitleAdd" type="text" class="form-control" />
+									</div>
+								</div>
+								<div class="form-group">
+									<label style="margin-top:5px; text-align:left;" class="col-xs-4 control-label">Flag Status</label>
+									<div class="col-xs-8">
+										<select id="flagId" style="margin-top:5px;" data-bind="options: flag, optionsText: 'flag', value: selectedFlag, optionsCaption: 'Choose...' " class="form-control"></select>
+									</div>
+								</div>
+								<div class="form-group">
+									<label style="margin-top:5px; text-align:left;" class="col-xs-4 control-label">Date</label>
+									<div class="col-xs-8">
+										<input style="margin-top:5px; height:40px;" type="date" data-bind="value: DateAdd" class="form-control" />
+									</div>
+								</div>
+								<div class="form-group">
+									<label style="margin-top:5px; text-align:left;" class="col-xs-4 control-label">Report By</label>
+									<div class="col-xs-8">
+										<input style="margin-top:5px; height:40px;" type="text" data-bind="value: ReportByAdd" class="form-control" />
+									</div>
+								</div>
+								<div class="form-group">
+									<label style="margin-top:5px; text-align:left;" class="col-xs-4 control-label">Function</label>
+									<div class="col-xs-8">
+										<textarea style="margin-top:5px; height:40px;" type="text" data-bind="value: FunctionAdd" class="form-control"></textarea>
+									</div>
+								</div>
+								<div class="form-group">
+									<label style="margin-top:5px; text-align:left;" class="col-xs-4 control-label">Section</label>
+									<div class="col-xs-8">
+										<textarea style="margin-top:5px; height:40px;" type="text" data-bind="value: SectionAdd" class="form-control"></textarea>
+									</div>
+								</div>
+								<div class="form-group">
+									<label style="margin-top:5px; text-align:left;" class="col-xs-4 control-label">Description</label>
+									<div class="col-xs-8">
+										<textarea style="margin-top:5px; height:40px;" type="text" data-bind="value: DescriptionAdd" class="form-control"></textarea>
+									</div>
+								</div>
+								<div class="form-group">
+									<form enctype="multipart/form-data">
+										<label style="margin-top:5px; text-align:left;" class="col-xs-4 control-label">Upload File</label>
+										<div class="col-xs-8">
+											<input style="margin-top:5px;" type="file" accept="image/*" id="postedFile" class="form-control" />
+										</div>
+									</form>
+								</div>
+							</div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-default antoclose" data-dismiss="modal">Close</button>
+                            <button type="button" data-bind="click: uploadFile" class="btn btn-primary">Create</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            @*Damage Preview*@
+
+            <div class="modal fade" data-bind="modal: incidentReportBeingPreview" id="modalPreview" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+
+                        <div class="modal-header">
+                            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+                            <h4 class="modal-title">Preview Incident Report</h4>
+                        </div>
+                        <div class="modal-body">
+							<div style="padding: 5px 20px;">
+								<div class="form-group">
+									<input style="display:none;" data-bind="value: incidentReportBeingPreview() && incidentReportBeingPreview().Id" id="IdPreview" disabled>
+								</div>
+								<div class="form-group">
+									<label style="margin-top:5px;" class="col-xs-4 control-label" style="text-align:left;">Title</label>
+									<div class="col-xs-8">
+										<input style="margin-top:5px;" data-bind="value: incidentReportBeingPreview() && incidentReportBeingPreview().Title, valueUpdate: 'afterkeydown'" type="text" class="form-control" disabled>
+									</div>
+								</div>
+								<div class="form-group">
+									<label style="margin-top:5px;" class="col-xs-4 control-label" style="text-align:left;">Flag Status</label>
+									<div class="col-xs-8">
+										<input style="margin-top:5px;" type="text" data-bind="value: incidentReportBeingPreview() && incidentReportBeingPreview().FlagStatus() == 0 ? 'In Progress' : 'Close', valueUpdate: 'afterkeydown'" class="form-control" style="height:40px" disabled></input>
+									</div>
+								</div>
+								<div class="form-group">
+									<label style="margin-top:5px;" class="col-xs-4 control-label" style="text-align:left;">Report By</label>
+									<div class="col-xs-8">
+										<input style="margin-top:5px;" type="text" data-bind="value: incidentReportBeingPreview() && incidentReportBeingPreview().ReportBy, valueUpdate: 'afterkeydown'" class="form-control" style="height:40px;" disabled></input>
+									</div>
+								</div>
+								<div class="form-group">
+									<label style="margin-top:5px;" class="col-xs-4 control-label" style="text-align:left;">Function</label>
+									<div class="col-xs-8">
+										<textarea style="margin-top:5px;" type="text" data-bind="value: incidentReportBeingPreview() && incidentReportBeingPreview().Function, valueUpdate: 'afterkeydown'" class="form-control" style="height:40px;" disabled></textarea>
+									</div>
+								</div>
+								<div class="form-group">
+									<label style="margin-top:5px;" class="col-xs-4 control-label" style="text-align:left;">Section</label>
+									<div class="col-xs-8">
+										<textarea style="margin-top:5px;" type="text" data-bind="value: incidentReportBeingPreview() && incidentReportBeingPreview().Section, valueUpdate: 'afterkeydown'" class="form-control" style="height:40px;" disabled></textarea>
+									</div>
+								</div>
+								<div class="form-group">
+									<label style="margin-top:5px;" class="col-xs-4 control-label" style="text-align:left;">Description</label>
+									<div class="col-xs-8">
+										<textarea style="margin-top:5px;" type="text" data-bind="value: incidentReportBeingPreview() && incidentReportBeingPreview().Description, valueUpdate: 'afterkeydown'" class="form-control" style="height:40px;" disabled></textarea>
+									</div>
+								</div>
+								<div class="form-group">
+									<label style="margin-top:5px;" class="col-xs-4 control-label" style="text-align:left;">Date</label>
+									<div class="col-xs-8">
+										<input style="margin-top:5px;" type="text" data-bind="value: incidentReportBeingPreview() && incidentReportBeingPreview().Date, valueUpdate: 'afterkeydown'" class="form-control" style="height:40px;" disabled></input>
+									</div>
+								</div>
+								<div class="form-group">
+									<label style="margin-top:10px;" class="col-xs-4 control-label" style="text-align:left;">Uploaded File</label>
+									<div class="col-xs-8">
+										<img src="" id="gambar" style="margin-top:5px; width:332px;height:200px;" class="form-control" disabled />
+									</div>
+								</div>
+							</div>
+
+                        </div>
+                        <div class="modal-footer">
+                            <button data-bind="click: $root.getFile" class="btn btn-primary">Download File</button>
+                            <button type="button" style="margin-top:10px; margin-right:27px;" class="btn btn-default antoclose" data-dismiss="modal">Close</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            @*Damage Report Edit*@
+
+            <div class="modal fade" data-bind="modal: incidentBeingEdited" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+
+                        <div class="modal-header">
+                            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+                            <h4 class="modal-title">Edit Incident Report</h4>
+                        </div>
+                        <div class="modal-body">
+							<div style="padding: 5px 20px;">
+								<div class="form-group">
+									<input style="display:none;" data-bind="value: incidentBeingEdited() && incidentBeingEdited().Id" id="idEdit" disabled>
+								</div>
+								<div class="form-group">
+									<label style="margin-top:5px; text-align:left;" class="col-xs-4 control-label">Title</label>
+									<div class="col-xs-8">
+										<input id="titleEdit" style="margin-top:5px;" data-bind="value: incidentBeingEdited() && incidentBeingEdited().Title, valueUpdate: 'afterkeydown'" type="text" class="form-control" disabled />
+									</div>
+								</div>
+								<div class="form-group">
+									<label style="margin-top:5px; text-align:left;" class="col-xs-4 control-label">Flag Status</label>
+									<div class="col-xs-4">
+										<input style="margin-top:5px; height:40px;" type="text" data-bind="value: incidentBeingEdited() && incidentBeingEdited().FlagStatus() == 0 ? 'In Progress' : 'Close', valueUpdate: 'afterkeydown'" class="form-control" disabled />
+									</div>
+									<div class="col-xs-4">
+										<select id="edtFlagId" style="margin-top:5px; height:40px;" data-bind="options: flag, optionsText: 'flag', value: selectedFlag, optionsCaption: 'Choose...'" class="form-control"></select>
+									</div>
+								</div>
+								<div class="form-group">
+									<label style="margin-top:5px; text-align:left;" class="col-xs-4 control-label">Report By</label>
+									<div class="col-xs-8">
+										<input style="margin-top:5px; height:40px;" id="reportByEdit" type="text" data-bind="value: incidentBeingEdited() && incidentBeingEdited().ReportBy, valueUpdate: 'afterkeydown'" class="form-control" disabled />
+									</div>
+								</div>
+								<div class="form-group">
+									<label style="margin-top:5px; text-align:left;" class="col-xs-4 control-label">Function</label>
+									<div class="col-xs-8">
+										<textarea style="margin-top:5px; height:40px;" id="functionEdit" type="text" data-bind="value: incidentBeingEdited() && incidentBeingEdited().Function, valueUpdate: 'afterkeydown'" class="form-control"></textarea>
+									</div>
+								</div>
+								<div class="form-group">
+									<label style="margin-top:5px; text-align:left;" class="col-xs-4 control-label">Section</label>
+									<div class="col-xs-8">
+										<textarea style="margin-top:5px; height:40px;" id="sectionEdit" type="text" data-bind="value: incidentBeingEdited() && incidentBeingEdited().Section, valueUpdate: 'afterkeydown'" class="form-control"></textarea>
+									</div>
+								</div>
+								<div class="form-group">
+									<label style="margin-top:5px; text-align:left;" class="col-xs-4 control-label">Description</label>
+									<div class="col-xs-8">
+										<textarea style="margin-top:5px; height:40px;" id="descriptionEdit" type="text" data-bind="value: incidentBeingEdited() && incidentBeingEdited().Description, valueUpdate: 'afterkeydown'" class="form-control"></textarea>
+									</div>
+								</div>
+								<div class="form-group">
+									<label style="margin-top:5px; text-align:left;" class="col-xs-4 control-label">Date</label>
+									<div class="col-xs-4">
+										<span style="margin-top:5px; height:40px;" data-bind="dateString: incidentBeingEdited() && incidentBeingEdited().Date, datePattern: 'YYYY-MM-DD'" class="form-control" disabled></span>
+									</div>
+									<div class="col-xs-4">
+										<input style="margin-top:5px; height:40px;" id="dateEdit" data-bind="value: incidentBeingEdited() && incidentBeingEdited().Date" type="date" class="form-control" />
+									</div>
+								</div>
+								<div class="form-group">
+									<form enctype="multipart/form-data">
+										<label style="margin-top:5px; text-align:left;" class="col-xs-4 control-label">Upload File</label>
+										<div class="col-xs-8">
+											<input style="margin-top:5px;" type="file" accept="image/*" id="postedFileEdit" class="form-control" />
+										</div>
+									</form>
+								</div>
+							</div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-default antoclose" data-dismiss="modal">Close</button>
+                            <button type="submit" data-bind="click: saveIncident" class="btn btn-primary">Save Changes</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts{
+	<script src="~/js/fpr.home.incidentReportNew.js"></script>
+	<script src="https://cdn.datatables.net/searchpanes/2.2.0/js/dataTables.searchPanes.min.js"></script>
+	<script src="https://cdn.datatables.net/select/1.7.0/js/dataTables.select.min.js"></script>
+
+	<script>
+		// Define JavaScript variables and assign values from server-side code
+		var isAuthenticated = @Html.Raw(isAuthenticated.ToString().ToLower());
+		var isAdmin = @Html.Raw(isAdmin.ToString().ToLower());
+		var isUserOrOperator = @Html.Raw(isUserOrOperator.ToString().ToLower());
+	</script>
+}

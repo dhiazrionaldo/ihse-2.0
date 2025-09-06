@@ -1,0 +1,155 @@
+﻿@{
+    ViewData["Title"] = "Action Report";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@{
+    ViewBag.IsLandingPage = true;
+}
+@section Scripts{
+    <script src="~/js/fpr.home.actionReport.js"></script>
+}
+
+<div id="actionReport" class="">
+    <div class="row">
+        <div class="col-md-6 col-sm-6 col-xs-12" id="statistic">
+            <div class="x_panel">
+                <div class="x_title">
+                    <h4>Total Data Summary</h4>
+                    <div class="clearfix"></div>
+                </div>
+                <div class="x_content col-md-12 col-sm-12 col-xs-12">
+                    <br />
+                    <form id="demo-form2" data-parsley-validate class="form-horizontal form-label-left">
+                        <table class="col-md-12 col-sm-12 col-xs-12">
+                            <tbody data-bind="foreach: dataSum">
+                                <tr>
+                                    <td class="col-md-3 col-sm-3 col-xs-5">
+                                        <label data-bind="text: categoryName" style="padding: 0 10px 0 10px;"></label>
+                                    </td>
+                                    <td class="col-md-9 col-sm-9 col-xs-7" style="padding-bottom: 1%; text-align:center;">
+                                        <label data-bind="text: total" style="padding: 0 10px 0 10px; text-align:center;"></label>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="row">
+        <div class="col-md-12 col-sm-12 col-xs-12" id="table">
+            <div class="x_panel" style="overflow-x:auto;">
+                <div class="x_title">
+                    <div class="col-md-8 col-sm-8 col-xs-8">
+                        <h5 style="font-weight:bold;">Procedure Readiness Information</h5>
+                    </div>
+                    <div class="title_right">
+                        <div style="padding-right:0%;" class="col-md-4 col-sm-4 col-xs-4 pull-right">
+                            <button class="btn btn-success pull-right" data-toggle="modal" data-target="#myModal"><i class="glyphicon glyphicon-plus"></i> Upload</button>
+                            <a href="~/Home/GenerateActionReport" class="btn btn-success pull-right"><i class="glyphicon glyphicon-download"></i> Download</a>
+                        </div>
+                    </div>
+
+                    <div class="clearfix"></div>
+                </div>
+                <div class="x_content" style="overflow-x:auto;">
+                    <br />
+                    <form id="demo-form2" data-parsley-validate class="form-horizontal form-label-left">
+                        <table class="table" id="tableReport">
+                            <thead class="thead-dark">
+                                <tr class="tableHeader">
+                                    <th>No</th>
+                                    <th>Name</th>
+                                    <th>Extension</th>
+                                    <th>Category</th>
+                                    <th>Last Modied By</th>
+                                    <th>Last Modified Date</th>
+                                    <th></th>
+                                </tr>
+                                <tr class="tableHeader">
+                                    <th>No</th>
+                                    <th>Name</th>
+                                    <th>Extension</th>
+                                    <th>Category</th>
+                                    <th>Last Modied By</th>
+                                    <th>Last Modified Date</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody data-bind="foreach: list">
+                                <tr>
+                                    <td data-bind="text: docNo"></td>
+                                    <td data-bind="text: fileName"></td>
+                                    <td data-bind="text: contentType"></td>
+                                    <td data-bind="text: categoryName"></td>
+                                    <td data-bind="text: modifiedBy"></td>
+                                    <td data-bind="text: modifiedDate"></td>
+                                    <td>
+                                        <button data-bind="click: $root.getFile" class="btn btn-primary">Preview</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal -->
+        <div class="modal" id="myModal" style="overflow-y: hidden !important;">
+            <div class="modal-dialog">
+                <div class="modal-content">
+
+                    <!-- Modal Header -->
+                    <div class="modal-header">
+                        <div>
+                            <h4 class="col-md-9 col-sm-9 col-xs-9">Input Information Detail Here </h4>
+                            <button type="button" class="col-md-2 col-sm-2 col-xs-2 pull-right close" data-dismiss="modal" style="text-align: right;">&times;</button>
+                        </div>
+                    </div>
+
+                    <!-- Modal body -->
+                    <div class="modal-body">
+                        <div class="form-group ">
+                            <div class="col-md-12 col-sm-12 col-xs-12">
+                                <label class="col-md-3 col-sm-3 col-xs-4">No  </label>
+                                <input data-bind="value: docNo" class="col-md-9 col-sm-9 col-xs-8" type="text" name="No" style="border:1px solid #73879c">
+                            </div>
+                        </div>
+                        <br />
+                        <div class="form-group ">
+                            <div class="col-md-12 col-sm-12 col-xs-12">
+                                <label class="col-md-3 col-sm-3 col-xs-4">Name  </label>
+                                <input data-bind="value: docName" class="col-md-9 col-sm-9 col-xs-8" type="text" name="Name" style="border:1px solid #73879c">
+                            </div>
+                        </div>
+                        <br />
+                        <div class="form-group ">
+                            <div class="col-md-12 col-sm-12 col-xs-12">
+                                <label class="col-md-3 col-sm-3 col-xs-4">Category  </label>
+                                <select data-bind="options: dataCategory, optionsText: 'categoryName', value: selectedCategory, optionsCaption: 'Choose...'" style="padding-left:0px;border:1px solid #73879c" class="col-md-3 col-sm-3 col-xs-8" type="text" name=""></select>
+                            </div>
+                        </div>
+                        <br />
+                        <form enctype="multipart/form-data">
+                            <div class="col-md-12 col-sm-12 col-xs-12">
+                                <label class="col-md-3 col-sm-3 col-xs-4">File  </label>
+                                <input type="file" id="postedFile" />
+                            </div>
+                        </form>
+                    </div>
+                    <br />
+                    <!-- Modal footer -->
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-success" data-bind="click: $root.uploadFile">Submit</button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>

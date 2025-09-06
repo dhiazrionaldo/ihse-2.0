@@ -1,0 +1,172 @@
+﻿@{
+    ViewData["Title"] = "Equipment";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<div class="">
+    <div class="row">
+        <a class="btn btn-default" style="position:absolute; right:0; margin-right:20px; margin-top:15px;"><i class="glyphicon glyphicon-print"></i>   Print</a>
+        <div class="col-md-6 col-sm-6 col-xs-12" id="statistic">
+            <div class="x_panel">
+                <div class="x_content">
+                    <div class="col-md-4 col-sm-4 col-xs-8">
+                        <img id='barcode' src="https://api.qrserver.com/v1/create-qr-code/?data=HelloWorld&amp;size=100x100&color=009ada" alt="" title="HELLO" width="100%" height="100%" style="margin-top:35%" />
+                    </div>
+                    <div class="col-md-6 col-sm-6 col-xs-6">
+                        <div class="col-md-12 col-sm-12 col-xs-12" style="padding-bottom:1%;">
+                            <label class="col-md-12 col-sm-12 col-xs-12">Part Code</label>
+                            <h4 class="col-md-12 col-sm-12 col-xs-12">170998</h4>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xs-12" style="padding-bottom:1%;">
+                            <label class="col-md-12 col-sm-12 col-xs-12">Part Name</label>
+                            <h4 class="col-md-12 col-sm-12 col-xs-12">Water Washer</h4>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xs-12" style="padding-bottom:1%;">
+                            <label class="col-md-12 col-sm-12 col-xs-12">Score</label>
+                            <h4 class="col-md-12 col-sm-12 col-xs-12 text-danger">3.0</h4>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xs-12" style="padding-bottom:1%;">
+                            <label class="col-md-12 col-sm-12 col-xs-12">Last Modified</label>
+                            <h4 class="col-md-12 col-sm-12 col-xs-12">03 Feb 2019</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12 col-sm-12 col-xs-12" id="table">
+        <div class="x_panel">
+            <div class="x_title">
+                <div class="col-md-9 col-sm-9 col-xs-9">
+                    <h4>Equipment Readiness Information</h4>
+                </div>
+                <div class="title_right">
+                    <div class="col-md-2 col-sm-2 col-xs-2 pull-right">
+                        <button class="btn btn-success" data-toggle="modal" data-target="#myModal"><i class="glyphicon glyphicon-plus"></i> Add New Data</button>
+                    </div>
+                </div>
+
+                <div class="clearfix"></div>
+            </div>
+            <div class="x_content">
+                <br />
+                <form id="demo-form2" data-parsley-validate class="form-horizontal form-label-left">
+                    <table class="table">
+                        <thead class="thead-dark">
+                            <tr>
+                                <th>Part Code</th>
+                                <th>Part Name</th>
+                                <th>Score</th>
+                                <th>Status</th>
+                                <th>Last Modied By</th>
+                                <th>Last Modified Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1709987</td>
+                                <td>Water Washer</td>
+                                <td class="text-success">7.5</td>
+                                <td class="text-success">Perfect</td>
+                                <td></td>
+                                <td>03 February 2019</td>
+                            </tr>
+                            <tr>
+                                <td>1709987</td>
+                                <td>Water Washer</td>
+                                <td class="text-danger">3.0</td>
+                                <td class="text-danger">Not Good</td>
+                                <td></td>
+                                <td>03 February 2019</td>
+                            </tr>
+                            <tr>
+                                <td>1709987</td>
+                                <td>Water Washer</td>
+                                <td>5.4</td>
+                                <td>Average</td>
+                                <td></td>
+                                <td>03 February 2019</td>
+                            </tr>
+                            <tr>
+                                <td>1709987</td>
+                                <td>Water Washer</td>
+                                <td class="text-success">7.5</td>
+                                <td class="text-success">Perfect</td>
+                                <td></td>
+                                <td>03 February 2019</td>
+                            </tr>
+                            <tr>
+                                <td>1709987</td>
+                                <td>Water Washer</td>
+                                <td class="text-success">7.5</td>
+                                <td class="text-success">Perfect</td>
+                                <td></td>
+                                <td>03 February 2019</td>
+                            </tr>
+                            <tr>
+                                <td>1709987</td>
+                                <td>Water Washer</td>
+                                <td class="text-danger">2.8</td>
+                                <td class="text-danger">Not Good</td>
+                                <td></td>
+                                <td>03 February 2019</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal" id="myModal" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);">
+        <div class="modal-dialog">
+            <div class="modal-content">
+
+                <!-- Modal Header -->
+                <div class="modal-header">
+                    <div>
+                        <h4 class="col-md-9 col-sm-9 col-xs-9">Input Information Detail Here </h4>
+                        <button type="button" class="col-md-2 col-sm-2 col-xs-2 pull-right close" data-dismiss="modal">&times;</button>
+                    </div>
+                </div>
+
+                <!-- Modal body -->
+                <div class="modal-body">
+                    <div class="form-group ">
+                        <div class="col-md-12 col-sm-12 col-xs-12">
+                            <label class="col-md-3 col-sm-3 col-xs-3">Name : </label>
+                            <input class="col-md-9 col-sm-9 col-xs-9" type="text" name="Name">
+                        </div>
+                    </div>
+                    <br />
+                    <div class="form-group ">
+                        <div class="col-md-12 col-sm-12 col-xs-12">
+                            <label class="col-md-3 col-sm-3 col-xs-3">Category : </label>
+                            <input class="col-md-9 col-sm-9 col-xs-9" type="text" name="Category">
+                        </div>
+                    </div>
+                    <br />
+                    <div class="form-group ">
+                        <div class="col-md-12 col-sm-12 col-xs-12">
+                            <label class="col-md-3 col-sm-3 col-xs-3">File Path : </label>
+                            <input class="col-md-9 col-sm-9 col-xs-9" style="padding:0;" type="file" name="myfile">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Modal footer -->
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-success" data-dismiss="modal">Submit</button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</div>
+

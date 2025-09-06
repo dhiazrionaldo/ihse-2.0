@@ -1,0 +1,261 @@
+﻿
+@{
+    ViewData["Title"] = "Master Setting";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@{
+    ViewBag.IsLandingPage = true;
+}
+@section Scripts{
+    <script src="~/js/ifrs.master.part.js"></script>
+}
+
+<style>
+    .btns {
+        background-color: DodgerBlue;
+        border: none;
+        color: white;
+        padding: 4px 8px;
+        font-size: 10px;
+        cursor: pointer;
+    }
+
+        /* Darker background on mouse-over */
+        .btns:hover {
+            background-color: RoyalBlue;
+        }
+</style>
+
+
+<div class="">
+
+
+
+    <div id="masterequipment">
+        <div class="row">
+            <div class="row x_panel text-uppercase" style="margin:0px; margin-top:8px; margin-bottom:8px; border-radius:12px;">
+                <div class="col-xs-12">
+                    <h4><i class="glyphicon glyphicon-cog" style="color:#286090;"></i> Part Master</h4>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12 col-sm-12 col-xs-12">
+                <div class="x_panel">
+                    <div class="x_title text-uppercase">
+                        <h4>Part Master</h4>
+                        <ul class="nav navbar-right panel_toolbox">
+                            <button data-bind="click:add" style="float:right" type="submit" class="btn btn-success">Add Part</button>
+                        </ul>
+                        <div class="clearfix"></div>
+                    </div>
+                    <div class="x_content">
+                        <div class="row">
+                            <div class="col-md-4 col-sm-4 col-xs-12 form-group pull-right top_search">
+                                <div class="input-group col-sm-10 col-xs-12 pull-right">
+                                    <input type="text" class="form-control" data-bind="value: keyword" placeholder="Search for...">
+                                    <span class="input-group-btn">
+                                        <button style="margin-top:0px" class="btn btn-default" data-bind="click:getPartDetail" type="button">Go!</button>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="col-md-4 col-sm-4 col-xs-12 form-group">
+                                <div class="input-group" style="display:block;">
+                                    <select id="searchEqDetail" style="width: 75%;" data-bind="value: searchEQDetailId, event:{ change: getPartDetail}"></select>
+                                    <button style="margin-top:-6px; margin-left:-5px; height:38px; border-radius:0 25px 25px 0;" class="btn btn-default" type="button" data-bind="click: clearSearchEQDetail">Clear</button>
+                                </div>
+                            </div>
+                            <div class="col-md-4 col-sm-4 col-xs-12 form-group">
+                                <div class="input-group" style="display:block;">
+                                    <select id="searchLocation" style="width: 75%;" data-bind="value: searchLocationId, event:{ change: getPartDetail}"></select>
+                                    <button style="margin-top:-6px; margin-left:-5px; height:38px; border-radius:0 25px 25px 0;" class="btn btn-default" type="button" data-bind="click: clearSearchLocation">Clear</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="table-responsive">
+                                <table id="PartEquipmentMasterTable" class="table table-striped jambo_table bulk_action">
+                                    <thead>
+                                        <tr class="headings">
+                                            <th class="column-title">Part Name </th>
+                                            <th class="column-title">Weight </th>
+                                            <th class="column-title">Equipment Tag No</th>
+                                            <th class="column-title">Equipment Name</th>
+                                            <th class="column-title">Is Count</th>
+                                            <th class="column-title">Is Critical</th>
+                                            <th class="column-title">Is Daily</th>
+                                            <th class="column-title">Is Weekly</th>
+                                            <th class="column-title">Is Monthly</th>
+                                            <th class="column-title">Is Yearly</th>
+                                            <th class="column-title">Last Modified Date </th>
+                                            <th class="column-title">Last Modified By </th>
+                                            <th class="column-title no-link last" style="text-align:center;">
+                                                <span class="nobr">Action</span>
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody data-bind="foreach: partDetails">
+                                        <tr>
+                                            <td class=" " data-bind="text: partName"></td>
+                                            <td class=" " data-bind="text: weight"></td>
+                                            <td class=" " data-bind="text: tagNumber"></td>
+                                            <td class=" " data-bind="text: equipmentName"></td>
+                                            <td>
+                                                <input disabled type="checkbox" data-bind="checked: isCount" />
+                                            </td>
+                                            <td>
+                                                <input disabled type="checkbox" data-bind="checked: isCritical" />
+                                            </td>
+                                            <td>
+                                                <input disabled type="checkbox" data-bind="checked: isDaily" />
+                                            </td>
+                                            <td>
+                                                <input disabled type="checkbox" data-bind="checked: isWeekly" />
+                                            </td>
+                                            <td>
+                                                <input disabled type="checkbox" data-bind="checked: isMonthly" />
+                                            </td>
+                                            <td>
+                                                <input disabled type="checkbox" data-bind="checked: isYearly" />
+                                            </td>
+                                            <td class=" " data-bind="text: modifiedDate"></td>
+                                            <td class=" " data-bind="text: modifiedBy"></td>
+                                            <td style="text-align:center;">
+                                                <button style="background-color:red;" class="btns" data-target="#deleteModal" data-bind="click:$parent.selectData" title="Delete"><i class="fa fa-close "></i></button>
+                                                <button style="background-color:lawngreen;" class="btns" data-bind="click:$parent.edit" title="Edit"><i class="fa fa-pencil "></i></button>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                @*end of chart*@
+            </div>
+        </div>
+
+        <div class="modal fade" id="insertModal" tabindex="-1" role="dialog" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content" data-bind="with: newData">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" data-bind="click: $parent.cancelAdd">
+                            <span aria-hidden="true">×</span>
+                        </button>
+                        <h4 class="modal-title" data-bind="text: (id() === 0 ? ('Insert Data') : ('Update Data'))"></h4>
+                    </div>
+                    <div class="modal-body">
+                        <table class="table">
+                            <tr>
+                                <td style="vertical-align:middle;">
+                                    <label>Part Name</label>
+                                </td>
+                                <td>
+                                    <input type="text" class="input-medium" data-bind="value: partName" />
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="vertical-align:middle;">
+                                    <label>Weight</label>
+                                </td>
+                                <td>
+                                    <input type="number" class="input-medium" data-bind="value: weight" />
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="vertical-align:middle;">
+                                    <label>Equipment Tag No</label>
+                                </td>
+                                <td>
+                                    <select id="searchTagNumber" data-bind="value: tagNumber"></select>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="vertical-align:middle;">
+                                    <label>Is Count</label>
+                                </td>
+                                <td>
+                                    <input type="checkbox" data-bind="checked: isCount" />
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="vertical-align:middle;">
+                                    <label>Is Critical</label>
+                                </td>
+                                <td>
+                                    <input type="checkbox" data-bind="checked: isCritical" />
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="vertical-align:middle;">
+                                    <label>Is Daily</label>
+                                </td>
+                                <td>
+                                    <input type="checkbox" data-bind="checked: isDaily" />
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="vertical-align:middle;">
+                                    <label>Is Weekly</label>
+                                </td>
+                                <td>
+                                    <input type="checkbox" data-bind="checked: isWeekly" />
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="vertical-align:middle;">
+                                    <label>Is Monthly</label>
+                                </td>
+                                <td>
+                                    <input type="checkbox" data-bind="checked: isMonthly" />
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="vertical-align:middle;">
+                                    <label>Is Yearly</label>
+                                </td>
+                                <td>
+                                    <input type="checkbox" data-bind="checked: isYearly" />
+                                </td>
+                            </tr>
+                            <div class="form-group">
+								<div class="col-md-12 col-sm-12 col-xs-12">
+									<label style="padding-left:0px;" class="col-md-3 col-sm-3 col-xs-3 ">Terminal  </label>
+									<select name="terminal" data-bind="value:$root.terminalId" style="padding-left:0px;border:1px solid #73879c" class="col-md-9 col-sm-9 col-xs-9">
+										<option value="1">Sekong</option>
+									</select>
+								</div>
+							</div>
+                        </table>
+                    </div>
+                    <div class="modal-footer">
+                        <button class="btn btn-danger" data-dismiss="modal" data-bind="click: $parent.cancelAdd"><i class="fa fa-close "></i> Cancel</button>
+                        <button class="btn btn-primary" data-bind="click: $parent.save"><i class="glyphicon glyphicon-check"></i> Save</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal fade" id="deleteModal" tabindex="-1" role="dialog" aria-hidden="true">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal">
+                            <span aria-hidden="true">×</span>
+                        </button>
+                        <h4 class="modal-title" id="myModalLabel">Update Data</h4>
+                    </div>
+                    <div class="modal-body" style=" overflow-x: auto;overflow-y:auto;">
+                        Are you sure want to delete this data?
+                    </div>
+                    <div class="modal-footer">
+                        <button class="btn btn-danger" data-dismiss="modal" data-bind="click:deletePart">Yes</button>
+                        <button class="btn btn-default" data-dismiss="modal">No</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>

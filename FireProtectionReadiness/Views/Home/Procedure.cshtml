@@ -1,0 +1,245 @@
+﻿@{
+    ViewData["Title"] = "Procedure";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+@section Scripts{
+    <script src="~/js/fpr.home.procedure.js"></script>
+}
+
+<div id="fireProcedure" class="">
+    <div class="row">
+        <div class="col-md-6 col-sm-6 col-xs-12" id="statistic">
+            <div class="x_panel" style="margin-top:10px;">
+                <div class="x_title">
+                    <h4>Total Data Summary</h4>
+                    <div class="clearfix"></div>
+                </div>
+                <div class="x_content col-md-12 col-sm-12 col-xs-12">
+                    <br />
+                    <form id="demo-form2" data-parsley-validate class="form-horizontal form-label-left">
+                        <table class="col-md-12 col-sm-12 col-xs-12">
+                            <tbody data-bind="foreach: dataSum">
+                                <tr>
+                                    <td class="col-md-3 col-sm-3 col-xs-5">
+                                        <label data-bind="text: categoryName" style="padding: 0 10px 0 10px;"></label>
+                                    </td>
+                                    <td class="col-md-9 col-sm-9 col-xs-7" style="padding-bottom: 1%; text-align:center;">
+                                        <label data-bind="text: total" style="padding: 0 10px 0 10px; text-align:center;"></label>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+	<div class="row">
+		<div class="col-md-12 col-sm-12 col-xs-12" id="table">
+			<div class="x_panel">
+				<div class="x_title">
+					<div class="col-md-8 col-sm-12 col-xs-12">
+						<h5 style="font-weight:bold;">Procedure Readiness Information</h5>
+					</div>
+					<div class="title_right">
+						<div style="padding-right:0%;" class="col-md-4 col-sm-12 col-xs-12 pull-right">
+							@if (User.Identity.IsAuthenticated)
+							{
+								@if (User.IsInRole("user") || User.IsInRole("admin"))
+								{
+									<button class="btn btn-success pull-right" data-toggle="modal" data-target="#myModal"><i class="glyphicon glyphicon-plus"></i> Upload</button>
+								}
+							}
+							<a href="~/Home/GenerateReport" class="btn btn-success pull-right"><i class="glyphicon glyphicon-download"></i> Download</a>
+						</div>
+					</div>
+
+					<div class="clearfix"></div>
+				</div>
+				<div class="x_content">
+					<br />
+					<form id="demo-form2" data-parsley-validate class="form-horizontal form-label-left">
+						<table class="table" id="example" style="width:100%">
+							<thead class="thead-dark">
+								<tr class="tableHeader">
+									<th style="background-color:#2a3f54; color:white">No</th>
+									<th style="background-color:#2a3f54; color:white">Name</th>
+									<th style="background-color:#2a3f54; color:white">Level</th>
+									<th style="background-color:#2a3f54; color:white">Category</th>
+									<th style="background-color:#2a3f54; color:white">Last Modied By</th>
+									<th style="background-color:#2a3f54; color:white">Last Modified Date</th>
+									<th style="background-color:#2a3f54; color:white">Action</th>
+								</tr>
+							</thead>
+							<tbody data-bind="foreach: list">
+								<tr>
+									<td>
+										<span data-bind="text: docNo"></span>
+									</td>
+									<td>
+										<span data-bind="text: docName"></span>
+									</td>
+									<td>
+										<span data-bind="text: level, style : {'background-color': level(), 'color': level()}"></span>
+									</td>
+									<td>
+										<span data-bind="text: categoryName"></span>
+									</td>
+									<td>
+										<span data-bind="text: modifiedBy"></span>
+									</td>
+									<td>
+										<span data-bind="text: modifiedDate"></span>
+									</td>
+									<td>
+										<span title="Download File" data-bind="click: $root.getFile"><i class="btn btn-small fa fa-download " style="background-color:dodgerblue; color:white;"></i></span>
+
+										@if (User.Identity.IsAuthenticated)
+										{
+											@if (User.IsInRole("admin") || User.IsInRole("user"))
+											{
+												<span title="Update Data" data-bind="click: $parent.updateData"><i class="btn btn-small fa fa-pencil " style="background-color:forestgreen; color:white;"></i></span>
+												<span title="Delete Data" data-bind="click: $parent.DeleteProcedure"><i class="btn btn-small fa fa-close " style="background-color:red; color:white;"></i></span>
+											}
+										}
+									</td>
+								</tr>
+							</tbody>
+						</table>
+					</form>
+				</div>
+			</div>
+		</div>
+
+		<!-- Modal -->
+		<div class="modal" id="myModal" style="overflow-y: hidden !important;">
+			<div class="modal-dialog">
+				<div class="modal-content">
+
+					<!-- Modal Header -->
+					<div class="modal-header">
+						<div>
+							<h4 class="col-md-9 col-sm-9 col-xs-9">Input Information Detail Here </h4>
+							<button type="button" class="col-md-2 col-sm-2 col-xs-2 pull-right close" data-dismiss="modal" style="text-align: right;">&times;</button>
+						</div>
+					</div>
+
+					<!-- Modal body -->
+					<div class="modal-body">
+						<div class="form-group ">
+							<div class="col-md-12 col-sm-12 col-xs-12">
+								<label class="col-md-3 col-sm-3 col-xs-3">No  </label>
+								<input data-bind="value: docNo" class="col-md-9 col-sm-9 col-xs-8" type="text" name="No" style="border:1px solid #73879c">
+							</div>
+						</div>
+						<br />
+						<div class="form-group ">
+							<div class="col-md-12 col-sm-12 col-xs-12">
+								<label class="col-md-3 col-sm-3 col-xs-3">Name  </label>
+								<input data-bind="value: docName" class="col-md-9 col-sm-9 col-xs-8" type="text" name="Name" style="border:1px solid #73879c">
+							</div>
+						</div>
+						<br />
+						<div class="form-group ">
+							<div class="col-md-12 col-sm-12 col-xs-12">
+								<label class="col-md-3 col-sm-3 col-xs-3">Category  </label>
+								<select data-bind="options: dataCategory, optionsText: 'categoryName', value: selectedCategory, optionsCaption: 'Choose...'" style="padding-left:0px;border:1px solid #73879c" class="col-md-3 col-sm-3 col-xs-8" type="text" name=""></select>
+							</div>
+						</div>
+						<div class="form-group ">
+							<div class="col-md-12 col-sm-12 col-xs-12">
+								<label class="col-md-3 col-sm-3 col-xs-3">Level  </label>
+								<select data-bind="value: selectedLevel" style="padding-left:0px;border:1px solid #73879c" class="col-md-3 col-sm-3 col-xs-8" type="text" name="" hove>
+									<option value="Green" style="background-color:green;color:white;">Green</option>
+									<option value="Yellow" style="background-color:yellow">Yellow</option>
+									<option value="Red" style="background-color:red;color:white">Red</option>
+								</select>
+							</div>
+						</div>
+						<br />
+						<form enctype="multipart/form-data">
+							<div class="col-md-12 col-sm-12 col-xs-12">
+								<label class="col-md-3 col-sm-3 col-xs-3">File  </label>
+								<input type="file" id="postedFile" />
+							</div>
+						</form>
+					</div>
+					<br />
+					<!-- Modal footer -->
+					<div class="modal-footer">
+						<button type="button" class="btn btn-success" data-bind="click: $root.uploadFile">Submit</button>
+					</div>
+
+				</div>
+			</div>
+		</div>
+
+		<!-- Modal EDIT -->
+		<div class="modal" id="editModal" style="overflow-y: hidden !important;">
+			<div class="modal-dialog">
+				<div class="modal-content" data-bind="with: editedData">
+
+					<!-- Modal Header -->
+					<div class="modal-header">
+						<div>
+							<h4 class="col-md-9 col-sm-9 col-xs-9">Update Information Detail Here </h4>
+							<button type="button" class="col-md-2 col-sm-2 col-xs-2 pull-right close" data-dismiss="modal" style="text-align: right;">&times;</button>
+						</div>
+					</div>
+
+					<!-- Modal body -->
+					<div class="modal-body">
+						<div class="form-group ">
+							<div class="col-md-12 col-sm-12 col-xs-12">
+								<label class="col-md-3 col-sm-3 col-xs-3">No  </label>
+								<input data-bind="value: docNo" class="col-md-9 col-sm-9 col-xs-8" type="text" name="No" style="border:1px solid #73879c">
+							</div>
+						</div>
+						<br />
+						<div class="form-group ">
+							<div class="col-md-12 col-sm-12 col-xs-12">
+								<label class="col-md-3 col-sm-3 col-xs-3">Name  </label>
+								<input data-bind="value: docName" class="col-md-9 col-sm-9 col-xs-8" type="text" name="Name" style="border:1px solid #73879c">
+							</div>
+						</div>
+						<br />
+						<div class="form-group ">
+							<div class="col-md-12 col-sm-12 col-xs-12">
+								<label class="col-md-3 col-sm-3 col-xs-3">Category  </label>
+								<select data-bind="options: $root.dataCategory, optionsText: 'categoryName', value: $root.selectedCategory, optionsCaption: 'Choose...'" style="padding-left:0px;border:1px solid #73879c" class="col-md-3 col-sm-3 col-xs-8" type="text" name=""></select>
+							</div>
+						</div>
+						<div class="form-group ">
+							<div class="col-md-12 col-sm-12 col-xs-12">
+								<label class="col-md-3 col-sm-3 col-xs-3">Level  </label>
+								<select data-bind="value: level" style="padding-left:0px;border:1px solid #73879c" class="col-md-3 col-sm-3 col-xs-8" type="text" name="" hove>
+									<option value="Green" style="background-color:green;color:white;">Green</option>
+									<option value="Yellow" style="background-color:yellow">Yellow</option>
+									<option value="Red" style="background-color:red;color:white">Red</option>
+								</select>
+							</div>
+						</div>
+						<br />
+						<form enctype="multipart/form-data">
+							<div class="col-md-12 col-sm-12 col-xs-12">
+								<label class="col-md-3 col-sm-3 col-xs-3">File  </label>
+								<input type="file" style="width: 95px;" class="col-md-9 col-sm-9 col-xs-8" onchange="this.style.width = '100%';" id="updatedFile" />
+							</div>
+						</form>
+					</div>
+					<br />
+					<!-- Modal footer -->
+					<div class="modal-footer">
+						<button type="button" class="btn btn-success" data-bind="click: $root.uploadUpdateFile">Submit</button>
+					</div>
+
+				</div>
+			</div>
+		</div>
+
+	</div>
+</div>

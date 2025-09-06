@@ -1,0 +1,145 @@
+﻿@{
+    ViewData["Title"] = "Print Preview";
+    Layout = "~/Views/Shared/_LayoutPlain.cshtml";
+}
+
+
+
+<h2 style="display:-webkit-inline-box">Overview</h2>
+
+<div class="">
+
+    <div style="width:100%; text-align:-webkit-center;">
+        <div class="chart-container" style="position: relative; height:25vh; width:25vw">
+            <canvas id="totalChart"></canvas>
+        </div>
+    </div>
+
+    <div style="width:100%; display: -webkit-inline-box; position:relative;">
+        <div style="position:absolute;">
+            <table>
+                <thead>
+                    <tr>
+                        <th colspan="2">
+                            <h4>Summary</h4>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <div style="background-color:red;width:50px;height:20px;margin-bottom:5px;"></div>
+                        </td>
+                        <td style="vertical-align:-webkit-baseline-middle; width:50px; text-align:-webkit-center;">
+                            50
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div style="background-color:yellow;width:50px;height:20px;margin-bottom:5px;"></div>
+                        </td>
+                        <td style="vertical-align:-webkit-baseline-middle; width:50px; text-align:-webkit-center;">
+                            50
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div style="background-color:cornflowerblue;width:50px;height:20px;margin-bottom:5px;"></div>
+                        </td>
+                        <td style="vertical-align:-webkit-baseline-middle; width:50px; text-align:-webkit-center;">
+                            50
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="col-md-6" style=" text-align:-webkit-right;">
+            <div class="chart-container" style="position: relative; height:25vh; width:25vw">
+                <canvas id="eqChart"></canvas>
+            </div>
+        </div>
+        <div class="col-md-6" style=" text-align:-webkit-left;">
+            <div class="chart-container" style="position: relative; height:25vh; width:25vw">
+                <canvas id="humanChart"></canvas>
+            </div>
+        </div>
+
+    </div>
+
+    <div>
+        <h4>Fire Equipment Information</h4>
+        <table class="table table-responsive table-striped">
+            <thead>
+                <tr style="background-color:#bbdefb">
+                    <th>Equipment Code</th>
+                    <th>Equipment Name</th>
+                    <th><div style="background-color:red;width:50px;height:20px;margin-bottom:10px;"></div></th>
+                    <th><div style="background-color:yellow;width:50px;height:20px;margin-bottom:10px;"></div></th>
+                    <th><div style="background-color:cornflowerblue;width:50px;height:20px;margin-bottom:10px;"></div></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>17050011</td>
+                    <td>Fire Truck</td>
+                    <td>
+                        40
+                    </td>
+                    <td>60</td>
+                    <td>0</td>
+                </tr>
+                <tr>
+                    <td>17050012</td>
+                    <td>Fire Extinguisher</td>
+                    <td>
+                        20
+                    </td>
+                    <td>80</td>
+                    <td>0</td>
+                </tr>
+                <tr>
+                    <td>17050013</td>
+                    <td>Fire Truck</td>
+                    <td>
+                        10
+                    </td>
+                    <td>80</td>
+                    <td>10</td>
+                </tr>
+                <tr>
+                    <td>17050011</td>
+                    <td>Fire Truck</td>
+                    <td>
+                        40
+                    </td>
+                    <td>60</td>
+                    <td>0</td>
+                </tr>
+                <tr>
+                    <td>17050012</td>
+                    <td>Fire Extinguisher</td>
+                    <td>
+                        20
+                    </td>
+                    <td>80</td>
+                    <td>0</td>
+                </tr>
+                <tr>
+                    <td>17050013</td>
+                    <td>Fire Truck</td>
+                    <td>
+                        10
+                    </td>
+                    <td>80</td>
+                    <td>10</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+@section Scripts{
+    <script src="~/vendors/RainbowVis/rainbowvis.js"></script>
+    <script src="~/js/fpr.home.index.js"></script>
+}

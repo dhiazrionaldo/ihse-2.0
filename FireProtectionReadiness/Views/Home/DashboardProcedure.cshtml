@@ -1,0 +1,188 @@
+﻿@{
+    ViewData["Title"] = "Procedure";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@{
+    ViewBag.IsLandingPage = true;
+}
+
+@section Scripts{
+    <script src="~/js/fpr.home.procedure.js"></script>
+}
+
+<div id="fireProcedure">
+    <div id="printContent">
+        <div class="x_panel" style="margin-top:10px;">
+            <div class="x_title">
+                <div class="row">
+                    <div class="col-md-8 col-sm—8 col-xs-8">
+                        <h4>Fire Procedure Overview</h4>
+                    </div>
+                    <div class="title_right col-md-4 col-sm-4 col-xs-4">
+                        <div style="padding-right:0%;" class=" pull-right">
+                            <button id="print" class="btn btn-default no-print mobile-hide" style="position:relative; right:0; margin-right:20px;"><i class="glyphicon glyphicon-print"></i>   Print</button>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="clearfix"></div>
+            </div>
+
+            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12 textCenter" style="overflow-x:auto; text-align:center;">
+                <div class="chart-container x_panel pull-left" style="width: 200px; border:hidden">
+                    <canvas id="TKOChart" style="margin: 0 auto;"></canvas>
+                </div>
+            
+
+            
+                <div class="chart-container x_panel " style="width: 200px; border:hidden">
+                    <canvas id="TKPAChart" style="margin: 0 auto;"></canvas>
+                </div>
+            
+
+            
+                <div class="chart-container x_panel pull-right" style="width: 200px; border:hidden">
+                    <canvas id="TKIChart" style="margin: 0 auto;"></canvas>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+    <div class="row">
+        <div class="col-md-12 col-sm-12 col-xs-12" id="table">
+            <div class="x_panel">
+                <div class="x_title">
+                    <div class="col-md-8 col-sm-12 col-xs-12">
+                        <h5 style="font-weight:bold;">Procedure Readiness Information</h5>
+                    </div>
+
+                    <div class="clearfix"></div>
+                </div>
+                <div class="x_content no-print">
+                    <br />
+                    <form id="demo-form2" data-parsley-validate class="form-horizontal form-label-left">
+                        <table class="table" id="example" style="min-width:600px;">
+                            <thead class="thead-dark">
+								<tr class="tableHeader">
+									<th width="10px">No</th>
+									<th width="350px">Name</th>
+									<th>Level</th>
+									<th>Category</th>
+									<th style="text-align:center">Last Modied By</th>
+									<th>Last Modified Date</th>
+									<th></th>
+								</tr>
+                            </thead>
+                            <tbody data-bind="foreach: list">
+								<tr>
+									<td>
+										<span data-bind="text: docNo"></span>
+									</td>
+									<td>
+										<span data-bind="text: docName"></span>
+									</td>
+									<td>
+										<span data-bind="text: level, style : {'background-color': level(), 'color': level()}"></span>
+									</td>
+									<td>
+										<span data-bind="text: categoryName"></span>
+									</td>
+									<td>
+										<span data-bind="text: modifiedBy"></span>
+									</td>
+									<td>
+										<span data-bind="text: modifiedDate"></span>
+									</td>
+									<td>
+										<button title="Download File" style="background-color:dodgerblue;  border:hidden;"data-bind="click: $root.getFile" ><i class="fa fa-download " style="background-color:dodgerblue; color:white;"></i></button>
+									</td>
+								</tr>
+                            </tbody>
+                        </table>
+                    </form>
+                </div>
+
+                <div class="print-only">
+                    <table class="table">
+                        <thead class="thead-dark">
+                            <tr class="tableHeader">
+                                <th>No</th>
+                                <th>Name</th>
+                                <th>Extension</th>
+                                <th>Category</th>
+                                <th>Modied By</th>
+                                <th>Modified Date</th>
+                            </tr>
+                        </thead>
+                        <tbody data-bind="foreach: list">
+                            <tr>
+                                <td data-bind="text: docNo"></td>
+                                <td data-bind="text: fileName"></td>
+                                <td data-bind="text: contentType"></td>
+                                <td data-bind="text: categoryName"></td>
+                                <td data-bind="text: modifiedBy"></td>
+                                <td data-bind="text: moment(modifiedDate()).format('DD MMM YYYY')"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal -->
+        <div class="modal" id="myModal" style="overflow-y: hidden !important;">
+            <div class="modal-dialog">
+                <div class="modal-content">
+
+                    <!-- Modal Header -->
+                    <div class="modal-header">
+                        <div>
+                            <h4 class="col-md-9 col-sm-9 col-xs-9">Input Information Detail Here </h4>
+                            <button type="button" class="col-md-2 col-sm-2 col-xs-2 pull-right close" data-dismiss="modal" style="text-align: right;">&times;</button>
+                        </div>
+                    </div>
+
+                    <!-- Modal body -->
+                    <div class="modal-body">
+                        <div class="form-group ">
+                            <div class="col-md-12 col-sm-12 col-xs-12">
+                                <label class="col-md-3 col-sm-3 col-xs-3">No  </label>
+                                <input data-bind="value: docNo" class="col-md-9 col-sm-9 col-xs-8" type="text" name="No" style="border:1px solid #73879c">
+                            </div>
+                        </div>
+                        <br />
+                        <div class="form-group ">
+                            <div class="col-md-12 col-sm-12 col-xs-12">
+                                <label class="col-md-3 col-sm-3 col-xs-3">Name  </label>
+                                <input data-bind="value: docName" class="col-md-9 col-sm-9 col-xs-8" type="text" name="Name" style="border:1px solid #73879c">
+                            </div>
+                        </div>
+                        <br />
+                        <div class="form-group ">
+                            <div class="col-md-12 col-sm-12 col-xs-12">
+                                <label class="col-md-3 col-sm-3 col-xs-3">Category  </label>
+                                <select data-bind="options: dataCategory, optionsText: 'categoryName', value: selectedCategory, optionsCaption: 'Choose...'" style="padding-left:0px;border:1px solid #73879c" class="col-md-3 col-sm-3 col-xs-8" type="text" name=""></select>
+                            </div>
+                        </div>
+                        <br />
+                        <form enctype="multipart/form-data">
+                            <div class="col-md-12 col-sm-12 col-xs-12">
+                                <label class="col-md-3 col-sm-3 col-xs-3">File  </label>
+                                <input type="file" id="postedFile" />
+                            </div>
+                        </form>
+                    </div>
+                    <br />
+                    <!-- Modal footer -->
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-success" data-bind="click: $root.uploadFile">Submit</button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>

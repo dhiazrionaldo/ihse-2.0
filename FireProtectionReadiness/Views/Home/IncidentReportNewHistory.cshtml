@@ -1,0 +1,174 @@
+﻿@model FireProtectionReadiness.Models.IncidentReportNewHistoryList
+
+@{
+	ViewData["Title"] = "IncidentReportNew";
+}
+
+@{
+	ViewData["Title"] = "IncidentReportNewHistory";
+	Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div class="row x_panel" style="margin:0px; margin-top:8px; margin-bottom:8px; border-radius:8px;">
+	<div class="col-md-6 col-sm-12 col-xs-12 text-uppercase">
+		<h4><i class="glyphicon glyphicon-time" style="color:#2A3F54;"></i> Incident Report History</h4>
+	</div>
+</div>
+<div class="x_panel">
+	<div class="clearfix">
+		<a style="font-size:20px;font-weight:bold;"></a>
+		<a href="@Url.Action("IncidentReportNew","Home")" class="btn btn-success pull-right"><i class="glyphicon glyphicon-backward"></i> Back</a>
+	</div>
+	<div class="col-md-12 col-sm-12 col-xs-12" id="table">
+		<hr />
+		<div class="x_content" style="overflow-x:auto;">
+			<h4 class="text-uppercase">History</h4>
+			<table class="table" id="tableReport">
+				<thead class="thead-dark">
+					<tr style="background-color:#2A3F54; color:white;">
+						<th style="border-top-left-radius: 12px;">Title</th>
+						<th>Description</th>
+						<th>Report By</th>
+						<th>Function</th>
+						<th>Section</th>
+						<th>Date</th>
+						<th>Flag Status</th>
+						<th style="border-top-right-radius: 12px;">Image</th>
+					</tr>
+				</thead>
+				@{
+					//To make unique Id
+					int j = 0;
+					if (Model != null)
+					{
+						foreach (var item in Model.IncidentReportNewHistory)
+						{
+
+				<tr>
+					<td style="display:none">
+						<div id="IdHistory">
+							@Html.DisplayFor(o => o.IncidentReportNewHistory[j].IdHistory, new { @id = "Id" + j })
+						</div>
+					</td>
+					<td>
+						@Html.DisplayFor(o => o.IncidentReportNewHistory[j].Title, new { @id = "Title" + j })
+					</td>
+					<td>
+						@Html.DisplayFor(o => o.IncidentReportNewHistory[j].Description, new { @id = "Description" + j })
+					</td>
+					<td>
+						@Html.DisplayFor(o => o.IncidentReportNewHistory[j].ReportBy, new { @id = "ReportBy" + j })
+					</td>
+					<td>
+						@Html.DisplayFor(o => o.IncidentReportNewHistory[j].Function, new { @id = "Function" + j })
+					</td>
+					<td>
+						@Html.DisplayFor(o => o.IncidentReportNewHistory[j].Section, new { @id = "Section" + j })
+					</td>
+					<td>
+						@Html.DisplayFor(o => o.IncidentReportNewHistory[j].Date, new { @id = "Date" + j })
+					</td>
+					@if (item.FlagStatus == 0)
+					{
+						<td><strong>In Progress</strong></td>
+					}
+					else
+					{
+						<td><strong>Close</strong></td>
+					}
+					<td>
+						<img src="" id="gambarHistory" style="background-repeat:no-repeat;background-position:bottom right" width="250px" height="150px">
+					</td>
+				</tr>
+							j++;
+						}
+					}
+					else
+					{
+						<tr>
+							< td > No Data Available</ td >
+						</tr>
+					}
+				}
+
+			</table>
+		</div>
+		<div class="x_content" style="overflow-x:auto;">
+			<h4 class="text-uppercase">Current</h4>
+			<table class="table table-hover col-md-3">
+				<thead class="thead-dark">
+					<tr style="background-color:#2A3F54; color:white;">
+						<th style="border-top-left-radius: 12px;">Title</th>
+						<th>Description</th>
+						<th>Report By</th>
+						<th>Function</th>
+						<th>Section</th>
+						<th>Date</th>
+						<th>Flag Status</th>
+						<th style="border-top-right-radius: 12px;">Image</th>
+					</tr>
+				</thead>
+				@{
+					//To make unique Id
+					int i = 0;
+					foreach (var item in Model.IncidentReportNew)
+					{
+						@if (Model.IncidentReportNew != null)
+						{
+				<tr>
+					<td style="display:none">
+						<div id="IdCurrent">
+							@Html.DisplayFor(o => o.IncidentReportNew[i].Id, new { @id = "Id" + i })
+						</div>
+					</td>
+					<td>
+						@Html.DisplayFor(o => o.IncidentReportNew[i].Title, new { @id = "Title" + i })
+					</td>
+					<td>
+						@Html.DisplayFor(o => o.IncidentReportNew[i].Description, new { @id = "Description" + i })
+					</td>
+					<td>
+						@Html.DisplayFor(o => o.IncidentReportNew[i].ReportBy, new { @id = "ReportBy" + i })
+					</td>
+					<td>
+						@Html.DisplayFor(o => o.IncidentReportNew[i].Function, new { @id = "Function" + i })
+					</td>
+					<td>
+						@Html.DisplayFor(o => o.IncidentReportNew[i].Section, new { @id = "Section" + i })
+					</td>
+					@*<td>
+						@Html.DisplayFor(o => o.IncidentReportNew[i].Remark, new { @id = "Remark" + i })
+					</td>*@
+					<td>
+						@Html.DisplayFor(o => o.IncidentReportNew[i].Date, new { @id = "Date" + i })
+					</td>
+					@if (item.FlagStatus == 0)
+					{
+						<td><strong>In Progress</strong></td>
+					}
+					else
+					{
+						<td><strong>Close</strong></td>
+					}
+					<td>
+						<img src="" id="gambarCurrent" style="background-repeat:no-repeat;background-position:bottom right" width="250px" height="150px">
+					</td>
+				</tr>
+							i++;
+						}
+						else
+						{
+							<tr>
+								<td>No Data Available</td>
+							</tr>
+						}
+					}
+				}
+			</table>
+		</div>
+	</div>
+</div>
+
+@section Scripts{
+	<script src="~/js/fpr.home.incidentReportNewHistory.js"></script>
+}
+

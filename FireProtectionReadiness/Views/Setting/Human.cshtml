@@ -1,0 +1,170 @@
+﻿
+@{
+    ViewData["Title"] = "Master Setting";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+
+<div class="left_col" role="main" style="background: none !important;">
+    <br />
+    <div class="row" style="margin-bottom:1%">
+        <div class="col-md-8 col-sm-8 col-xs-8" id="statistic">
+            <h2>Fire Human Information</h2>
+            <!-- Single button -->
+            <div class="btn-group" style="width:20em">
+                <button type="button" class="btn btn-default dropdown-toggle pull-left" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" style="text-align:left;">
+                    Fire Equipment Master Setting <span class="caret"></span>
+                </button>
+                <ul class="dropdown-menu" style="width:100%">
+                    <li><a href="@Url.Action("Equipment","Setting")">Fire Equipment Master Setting</a></li>
+                    <li><a href="@Url.Action("UserBase","Setting")">User Setting</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="col-md-4 col-sm-4 col-xs-4" style="padding-top: 1%">
+
+            <button class="btn btn-default" data-toggle="modal" data-target="#myModal" style="float:right;">Add Human Score <i class="glyphicon glyphicon-plus"></i></button>
+        </div>
+    </div>
+
+
+    <div class="row">
+        <div class="col-md-12 col-sm-12 col-xs-12" id="table">
+            <div class="x_panel">
+                <br />
+                <form id="demo-form2" data-parsley-validate class="form-horizontal form-label-left">
+                    <div class="form-group">
+                        <h4 for="equipmentName" class="col-sm-3 control-label" style="text-align: left;">Equipment Code</h4>
+                        <div class="col-sm-3">
+                            <input type="email" class="form-control" id="equipmentName" placeholder="" style="border:none; border-bottom:2px solid #73879c;box-shadow:none">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <h4 for="equipmentCode" class="col-sm-3 control-label" style="text-align: left;">Equipment Name</h4>
+                        <div class="col-sm-3">
+                            <input type="email" class="form-control" id="equipmentCode" placeholder="" style="border:none; border-bottom:2px solid #73879c;box-shadow:none">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <h4 for="equipmentType" class="col-sm-3 control-label" style="text-align: left;">Equipment Type</h4>
+                        <div class="col-sm-3">
+                            <input type="email" class="form-control" id="equipmentType" placeholder="" style="border:none; border-bottom:2px solid #73879c;box-shadow:none">
+                        </div>
+                    </div>
+                </form>
+                <div class="x_title" style="margin-top:3%">
+                    <div class="col-md-9 col-sm-9 col-xs-9">
+                        <h4>Human Readiness Information</h4>
+                    </div>
+                    <div class="clearfix"></div>
+                </div>
+                <div class="x_content">
+                    <br />
+                    <form id="demo-form2" data-parsley-validate class="form-horizontal form-label-left">
+                        <table class="table">
+                            <thead class="thead-dark">
+                                <tr>
+                                    <th>Education Level</th>
+                                    <th>Position</th>
+                                    <th>Man Power Needs</th>
+                                    <th>Experience</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1700067</td>
+                                    <td>Fire Truck</td>
+                                    <td>5.0</td>
+                                    <td>09/01/2019</td>
+                                </tr>
+                                <tr>
+                                    <td>1700087</td>
+                                    <td>Fire Truck</td>
+                                    <td>5.0</td>
+                                    <td>09/01/2019</td>
+                                </tr>
+                                <tr>
+                                    <td>1700097</td>
+                                    <td>Fire Truck</td>
+                                    <td>5.0</td>
+                                    <td>09/01/2019</td>
+                                </tr>
+                                <tr>
+                                    <td>1700107</td>
+                                    <td>Fire Truck</td>
+                                    <td>5.0</td>
+                                    <td>09/01/2019</td>
+                                </tr>
+                                <tr>
+                                    <td>1700117</td>
+                                    <td>Fire Truck</td>
+                                    <td>5.0</td>
+                                    <td>09/01/2019</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Modal -->
+<div class="modal" id="myModal" style="overflow:hidden"> 
+    <div class="modal-dialog">
+        <div class="modal-content">
+
+            <!-- Modal Header -->
+            <div class="modal-header">
+                <div>
+                    <h4 class="col-md-9 col-sm-9 col-xs-9">Input Information Detail Here </h4>
+                    <button type="button" class="col-md-2 col-sm-2 col-xs-2 pull-right close" data-dismiss="modal" style="text-align: right;">&times;</button>
+                </div>
+            </div>
+
+            <!-- Modal body -->
+            <div class="modal-body">
+                <div class="form-group ">
+                    <div class="col-md-12 col-sm-12 col-xs-12">
+                        <label class="col-md-5 col-sm-5 col-xs-5">Education Level : </label>
+                        <input class="col-md-7 col-sm-7 col-xs-7" type="text" name="Name">
+                    </div>
+                </div>
+                <br />
+                <div class="form-group ">
+                    <div class="col-md-12 col-sm-12 col-xs-12">
+                        <label class="col-md-5 col-sm-5 col-xs-5">Position : </label>
+                        <input class="col-md-7 col-sm-7 col-xs-7" type="text" name="Category">
+                    </div>
+                </div>
+                <br />
+                <div class="form-group ">
+                    <div class="col-md-12 col-sm-12 col-xs-12">
+                        <label class="col-md-5 col-sm-5 col-xs-5">Man Power Needs : </label>
+                        <input class="col-md-7 col-sm-7 col-xs-7" type="text" name="Category">
+                    </div>
+                </div>
+                <br />
+                <div class="form-group ">
+                    <div class="col-md-12 col-sm-12 col-xs-12">
+                        <label class="col-md-5 col-sm-5 col-xs-5">Experience : </label>
+                        <input class="col-md-7 col-sm-7 col-xs-7" type="text" name="Category">
+                    </div>
+                </div>
+                <br />
+            </div>
+
+            <!-- Modal footer -->
+            <div class="modal-footer">
+                <button type="button" class="btn btn-success" data-dismiss="modal">Submit</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts{
+    <script src="~/vendors/RainbowVis/rainbowvis.js"></script>
+    <script src="~/js/fpr.setting.js"></script>
+}

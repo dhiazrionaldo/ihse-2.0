@@ -1,0 +1,72 @@
+﻿@model IEnumerable<IdentityRole>
+
+@{
+    ViewData["Title"] = "RoleBase";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div >
+    <div class="left_col" role="main" style="background: none !important;">
+        <br />
+        <div class="row" style="margin-bottom:1%">
+            <div class="col-md-8 col-sm-8 col-xs-8" id="statistic">
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12 col-sm-12 col-xs-12">
+                <div class="x_panel">
+                    <div class="x_title">
+                        <h2>Role Information</h2>
+                        <ul class="nav navbar-right panel_toolbox">
+                            <a class="btn btn-success" href="@Url.Action("CreateRole", "Setting")" class="btn btn-secondary" style="float:right;">Create Role</a>
+                        </ul>
+                        <div class="clearfix"></div>
+                    </div>
+                    <div class="x_content">
+                        <div class="row">
+                            <div>
+                                <table class="table table-bordered jambo_table " id="masterRole">
+                                        @if (Model != null)
+                                        {
+                                            <thead>
+                                                <tr>
+                                                    <th style="display:none;"></th>
+                                                <th style="border-top-left-radius: 10px;">Name</th>
+                                                    <th><center>Action</center></th>
+                                                </tr>
+                                            </thead>
+                                            @foreach (var role in Model)
+                                            {
+                                                <tr>
+                                                    <td style="display:none;">@role.Id</td>
+                                                    <td>@role.Name</td>
+                                                    <td>
+                                                        <a style="float:right; padding-right:10px" class="btn btn-sm btn-primary" asp-action="UpdateRole" asp-route-id="@role.Id">
+                                                            <span aria-hidden="true"></span>Update
+                                                        </a>
+                                                        <form asp-action="DeleteRole" asp-route-id="@role.Id" method="post"  style="float:right; padding-right:10px">
+                                                            <button type="submit" class="btn btn-sm btn-danger">
+                                                                Delete
+                                                            </button>
+                                                        </form>
+                                                    </td>
+                                                </tr>
+                                            }
+                                        }
+                                        else
+                                        {
+                                            <center><strong style="font-size:18px;">No Data Available</strong></center>
+                                        }
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts{
+    <script src="~/vendors/monthpicker/jquery-ui.min.js"></script>
+    <script src="~/js/ifrs.master.role.js"></script>
+}
+

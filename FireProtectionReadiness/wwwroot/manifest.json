@@ -1,0 +1,29 @@
+﻿{
+  "name": "Integrated HSE System",
+  "short_name": "I-HSE",
+  "description": "Integrated HSE System",
+  "icons": [
+    {
+      "src": "/images/I-HSE_144.png",
+      "sizes": "144x144",
+      "type": "image/png"
+    },
+    {
+      "src": "/images/I-HSE_192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "/images/I-HSE_168.png",
+      "sizes": "168x168",
+      "type": "image/png"
+    },
+    {
+      "src": "/images/I-HSE_512.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ],
+  "display": "standalone",
+  "start_url": "/"
+}     

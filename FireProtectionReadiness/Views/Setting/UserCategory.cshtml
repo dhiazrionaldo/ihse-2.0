@@ -1,0 +1,143 @@
+﻿@model IEnumerable<IdentityRole>
+
+@{
+    ViewData["Title"] = "UserCategory";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div id="userCategory">
+    <div class="left_col" role="main" style="background: none !important;">
+        <br />
+        <div class="row" style="margin-bottom:1%">
+            <div class="col-md-8 col-sm-8 col-xs-8" id="statistic">
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12 col-sm-12 col-xs-12">
+                <div class="x_panel">
+                    <div class="x_title">
+                        <h2>Terminal Information</h2>
+                        @*<ul class="nav navbar-right panel_toolbox">
+                            <a class="btn btn-success" href="@Url.Action("CreateRole", "Setting")" class="btn btn-secondary" style="float:right;">Create Role</a>
+                        </ul>*@
+                        <div class="clearfix"></div>
+                    </div>
+                    <div class="x_content">
+                        <div class="row">
+                            <div id="fireEquipmentReport">
+                                <table id="categoryTable" class="table">
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Category Name</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody data-bind="foreach: categories">
+                                        <tr>
+                                            <td data-bind="text: id"></td>
+                                            <td data-bind="text: categoryName"></td>
+                                            <td>
+                                                <button data-bind="click: $root.updateCategory">Update</button>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="categoryModal" tabindex="-1" role="dialog" aria-labelledby="categoryModalLabel">
+        <div class="modal-dialog modal-lg" role="document" style="width: 97%;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title text-uppercase" id="categoryModalLabel">Update Category</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <ul class="nav nav-tabs" role="tablist">
+                        <li class="nav-item">
+                            <a class="nav-link active text-uppercase" data-toggle="tab" href="#nonMemberTab" role="tab" data-bind="click: function() { activeTab('nonMemberTab'); }">Non Member</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-uppercase" data-toggle="tab" href="#memberListTab" role="tab" data-bind="event: { click: function() { activeTab('memberListTab'); } }">Member List</a>
+                        </li>
+                    </ul>
+                    <div class="tab-content">
+                        <div class="tab-pane fade" id="nonMemberTab" role="tabpanel">
+                            <div class="x_panel">
+                                <div class="x_content">
+                                    <table id="nonMemberTable" class="table table-borderless dt-responsive text-nowrap" data-bind="visible: activeTab() === 'nonMemberTab'">
+                                        <thead>
+                                            <tr>
+                                                <th>Id</th>
+                                                <th>Email</th>
+                                                <th>User Name</th>
+                                                <th>Terminal Id</th>
+                                                <th>Terminal Name</th>
+                                                @*<th>Actions</th>*@
+                                            </tr>
+                                        </thead>
+                                        <tbody data-bind="foreach: nonMember">
+                                            <tr>
+                                                <td data-bind="text: id"></td>
+                                                <td data-bind="text: email"></td>
+                                                <td data-bind="text: userName"></td>
+                                                <td data-bind="text: categoryId"></td>
+                                                <td data-bind="text: categoryName"></td>
+                                                @*<td>
+                                                    <input type="checkbox" data-bind="checked: $root.selectedUserId, value: id" />
+                                                </td>*@
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>                            
+                        </div>
+                        <div class="tab-pane fade" id="memberListTab" role="tabpanel">
+                            <div class="x_panel">
+                                <div class="x_content">
+                                    <table id="memberTable" class="table table-borderless dt-responsive text-nowrap" data-bind="visible: activeTab() === 'memberListTab'">
+                                        <thead>
+                                            <tr>
+                                                <th>Id</th>
+                                                <th>Email</th>
+                                                <th>User Name</th>
+                                                <th>Terminal Id</th>
+                                                <th>Terminal Name</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody data-bind="foreach: member">
+                                            <tr>
+                                                <td data-bind="text: id"></td>
+                                                <td data-bind="text: email"></td>
+                                                <td data-bind="text: userName"></td>
+                                                <td data-bind="text: categoryId"></td>
+                                                <td data-bind="text: categoryName"></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" data-bind="click: updateUser">Update</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts{
+    <script src="~/vendors/monthpicker/jquery-ui.min.js"></script>
+    <script src="~/js/ifrs.master.userCategory.js"></script>
+    <script src="https://cdn.datatables.net/select/1.7.0/js/dataTables.select.min.js"></script>
+}
+

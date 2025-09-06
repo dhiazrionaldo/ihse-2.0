@@ -1,0 +1,613 @@
+﻿@{
+	ViewData["Title"] = "Reminder";
+	Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@{
+	ViewBag.IsLandingPage = true;
+}
+<style>
+	.ui-datepicker-calendar {
+		display: none;
+	}
+
+	.ui-icon ui-icon-circle-triangle-w {
+		padding-right: 20px;
+	}
+
+	#ui-datepicker-div {
+		background-color: whitesmoke;
+		width: 180px;
+	}
+
+	.ui-datepicker-title {
+		margin-top: 10px;
+	}
+
+	.ui-datepicker-month {
+		height: 30px;
+		width: 80px;
+		margin-right: 20px;
+	}
+
+	.ui-datepicker-year {
+		width: 80px;
+		height: 30px;
+	}
+
+	.ui-datepicker-current {
+		display: none;
+	}
+
+	.ui-datepicker-close {
+		margin-left: 132px;
+		height: 30px;
+		color: #fff;
+		background-color: #337ab7;
+		border-color: #2e6da4;
+	}
+
+	.ui-datepicker-next {
+		display: none;
+	}
+
+	.ui-icon ui-icon-circle-triangle-e {
+		float: right;
+	}
+
+	.ui-datepicker-buttonpane ui-widget-content {
+		margin-top: 10px;
+		padding-top: 10px;
+	}
+
+	.ui-datepicker-prev {
+		display: none;
+	}
+</style>
+<div class="row">
+	<div class="row x_panel text-uppercase" style="margin:0px; margin-top:8px; margin-bottom:8px; border-radius:12px;">
+		<div class="col-xs-12">
+			<h4><i class="glyphicon glyphicon-calendar" style="color:#286090;"></i> I-HSE Reminder</h4>
+		</div>
+	</div>
+	<div class="col-xs-12" style="padding:0;">
+		<div class="col-sm-3 col-xs-12" style="padding-left:0;">
+			<div class="x_panel text-uppercase" style="border-radius:12px; background-color:white;">
+				<div class="x_content">
+					<h5 style="color:dimgrey; font-weight:500;">Uninspected Daily</h5>
+					<h3 data-bind="text: totalDaily" style="color:dimgrey; font-weight:700;"></h3>
+					<i class="glyphicon glyphicon-calendar" style="color:#dc3545; position:absolute; right:0; font-size:40px; margin:12px;"></i>
+				</div>
+			</div>
+		</div>
+		<div class="col-sm-3 col-xs-12">
+			<div class="x_panel text-uppercase" style="border-radius:12px; background-color:white;">				
+				<div class="x_content">
+					<h5 style="color:dimgrey; font-weight:500;">Uninspected Weekly</h5>
+					<h3 data-bind="text: totalWeekly" style="color:dimgrey; font-weight:700;"></h3>
+					<i class="glyphicon glyphicon-calendar" style="color:#ffc107; position:absolute; right:0; font-size:40px; margin:12px;"></i>
+				</div>
+			</div>
+		</div>
+		<div class="col-sm-3 col-xs-12" style="padding-right:0;">
+			<div class="x_panel text-uppercase" style="border-radius:12px; background-color:white;">
+				<div class="x_content">
+					<h5 style="color:dimgrey; font-weight:500;">Uninspected Monthly</h5>
+					<h3 data-bind="text: totalMonthly" style="color:dimgrey; font-weight:700;"></h3>
+					<i class="glyphicon glyphicon-calendar" style="color:#22c929; position:absolute; right:0; font-size:40px; margin:12px;"></i>
+				</div>
+			</div>
+		</div>
+		<div class="col-sm-3 col-xs-12" style="padding-right:0;">
+			<div class="x_panel text-uppercase" style="border-radius:12px; background-color:white;">
+				<div class="x_content">
+					<h5 style="color:dimgrey; font-weight:500;">Uninspected Yearly</h5>
+					<h3 data-bind="text: totalYearly" style="color:dimgrey; font-weight:700;"></h3>
+					<i class="glyphicon glyphicon-calendar" style="color:#646464; position:absolute; right:0; font-size:40px; margin:12px;"></i>
+				</div>
+			</div>
+		</div>
+		<div class="">
+			<div class="x_panel" style="margin-top:10px; border-radius:12px;">
+				<div class="x_title text-uppercase">
+					<h4 class="col-sm-12 col-xs-12" style="margin-right:20px; position:absolute;">Uninspected Notifications</h4>
+					<ul class="nav navbar-right panel_toolbox">
+						<li>
+							<a class="collapse-link"><i class="fa fa-chevron-up"></i></a>
+						</li>
+						<li>
+							<a class="close-link"><i class="fa fa-close"></i></a>
+						</li>
+					</ul>
+					<div class="clearfix"></div>
+				</div>
+				<div class="x_content">
+					@*<div class="row">
+						<div class="col-md-6 col-sm-6 col-xs-12 form-group">
+							<div class="input-group" style="display:block;">
+								<select id="searchEqDetail" style="width: 75%;" data-bind="value: searchEQDetailId, event:{ change: getPartDetail}"></select>
+								<button style="margin-top:-6px; margin-left:-5px; height:38px; border-radius:0 25px 25px 0;" class="btn btn-default" type="button" data-bind="click: clearSearchEQDetail">Clear</button>
+							</div>
+						</div>
+					</div>*@
+
+					<div class="col-sm-6 col-xs-12">
+						<div class="x_panel" style="border-radius: 15px;">
+							<div class="x_title text-uppercase">
+								<div class="col-xs-6">
+									<h4 style="margin-right:20px;">Daily Notification</h4>
+								</div>
+								<div style="float:right">
+									<ul class="nav navbar-right panel_toolbox">
+										<li>
+											<a class="collapse-link"><i class="fa fa-chevron-up"></i></a>
+										</li>
+									</ul>
+								</div>
+								<div class="clearfix"></div>
+							</div>
+							<div class="x_content ">
+								<div class="x_panel" style="overflow-x:auto; border: 0;">
+									<div class="no-print mobile-hide" style="margin-top:0%; max-height:200px; overflow-y:auto;">
+										@*<h4>Total Information</h4>*@
+										@*<form id="demo-form1" data-parsley-validate class="form-horizontal form-label-left">*@
+										<table id="tableDailyNotification" class="table table-striped table-bordered dt-responsive dataTables_wrapper no-footer">
+											<thead>
+												<tr style="background-color:#2A3F54; color:white;">
+													<th>Equipment</th>
+													@*<th>Part Name</th>*@
+													<th>Location</th>
+												</tr>
+											</thead>
+
+											<tbody data-bind="foreach : dailyNotifications">
+												<tr>
+													<td>
+														<span data-bind="text : equipmentName" class="inline-text"></span>
+													</td>
+													@*<td>
+														<span data-bind="text : partName" class="inline-text"></span>
+													</td>*@
+													<td>
+														<span data-bind="text : location" class="inline-text"></span>
+													</td>
+												</tr>
+											</tbody>
+
+										</table>
+										@*</form>*@
+									</div>
+
+
+								</div>
+							</div>
+						</div>
+						<div class="x_panel" style="border-radius: 15px;">
+							<div class="x_title text-uppercase">
+								<div class="col-xs-6">
+									<h4 style="margin-right:20px;">Monthly Notification</h4>
+								</div>
+								<div style="float:right">
+									<ul class="nav navbar-right panel_toolbox">
+										<li>
+											<a class="collapse-link"><i class="fa fa-chevron-up"></i></a>
+										</li>
+									</ul>
+								</div>
+								<div class="clearfix"></div>
+							</div>
+							<div class="x_content ">
+								<div class="x_panel" style="overflow-x:auto; border: 0;">
+									<div class="no-print mobile-hide" style="margin-top:0%; max-height:200px; overflow-y:auto;">
+										@*<h4>Total Information</h4>*@
+										@*<form id="demo-form1" data-parsley-validate class="form-horizontal form-label-left">*@
+										<table id="tableDailyNotification" class="table table-striped table-bordered dt-responsive dataTables_wrapper no-footer">
+											<thead>
+												<tr style="background-color:#2A3F54; color:white;">
+													<th>Equipment</th>
+													@*<th>Part Name</th>*@
+													<th>Location</th>
+												</tr>
+											</thead>
+
+											<tbody data-bind="foreach : monthlyNotifications">
+												<tr>
+													<td>
+														<span data-bind="text : equipmentName" class="inline-text"></span>
+													</td>
+													@*<td>
+														<span data-bind="text : partName" class="inline-text"></span>
+													</td>*@
+													<td>
+														<span data-bind="text : location" class="inline-text"></span>
+													</td>
+												</tr>
+											</tbody>
+
+										</table>
+										@*</form>*@
+									</div>
+
+
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="col-sm-6 col-xs-12">
+						<div class="x_panel" style="border-radius: 15px;">
+							<div class="x_title text-uppercase">
+								<div class="col-xs-6">
+									<h4 style="margin-right:20px;">Weekly Notification</h4>
+								</div>
+								<div style="float:right">
+									<ul class="nav navbar-right panel_toolbox">
+										<li>
+											<a class="collapse-link"><i class="fa fa-chevron-up"></i></a>
+										</li>
+									</ul>
+								</div>
+								<div class="clearfix"></div>
+							</div>
+							<div class="x_content ">
+								<div class="x_panel" style="overflow-x:auto; border: 0;">
+									<div class="no-print mobile-hide" style="margin-top:0%; max-height:200px; overflow-y:auto;">
+										@*<h4>Total Information</h4>*@
+										@*<form id="demo-form1" data-parsley-validate class="form-horizontal form-label-left">*@
+										<table id="tableDailyNotification" class="table table-striped table-bordered dt-responsive dataTables_wrapper no-footer">
+											<thead>
+												<tr style="background-color:#2A3F54; color:white;">
+													<th>Equipment</th>
+													@*<th>Part Name</th>*@
+													<th>Location</th>
+												</tr>
+											</thead>
+
+											<tbody data-bind="foreach : weeklyNotifications">
+												<tr>
+													<td>
+														<span data-bind="text : equipmentName" class="inline-text"></span>
+													</td>
+													@*<td>
+														<span data-bind="text : partName" class="inline-text"></span>
+													</td>*@
+													<td>
+														<span data-bind="text : location" class="inline-text"></span>
+													</td>
+												</tr>
+											</tbody>
+
+										</table>
+										@*</form>*@
+									</div>
+
+
+								</div>
+							</div>
+						</div>
+						<div class="x_panel" style="border-radius: 15px;">
+							<div class="x_title text-uppercase">
+								<div class="col-xs-6">
+									<h4 style="margin-right:20px;">Yearly Notification</h4>
+								</div>
+								<div style="float:right">
+									<ul class="nav navbar-right panel_toolbox">
+										<li>
+											<a class="collapse-link"><i class="fa fa-chevron-up"></i></a>
+										</li>
+									</ul>
+								</div>
+								<div class="clearfix"></div>
+							</div>
+							<div class="x_content ">
+								<div class="x_panel" style="overflow-x:auto; border: 0;">
+									<div class="no-print mobile-hide" style="margin-top:0%; max-height:200px; overflow-y:auto;">
+										@*<h4>Total Information</h4>*@
+										@*<form id="demo-form1" data-parsley-validate class="form-horizontal form-label-left">*@
+										<table id="tableDailyNotification" class="table table-striped table-bordered dt-responsive dataTables_wrapper no-footer">
+											<thead>
+												<tr style="background-color:#2A3F54; color:white;">
+													<th>Equipment</th>
+													@*<th>Part Name</th>*@
+													<th>Location</th>
+												</tr>
+											</thead>
+
+											<tbody data-bind="foreach : yearlyNotifications">
+												<tr>
+													<td>
+														<span data-bind="text : equipmentName" class="inline-text"></span>
+													</td>
+													@*<td>
+														<span data-bind="text : partName" class="inline-text"></span>
+													</td>*@
+													<td>
+														<span data-bind="text : location" class="inline-text"></span>
+													</td>
+												</tr>
+											</tbody>
+
+										</table>
+										@*</form>*@
+									</div>
+
+
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="x_panel" style="margin-top:10px; border-radius:12px;">
+				<div class="x_title text-uppercase">
+					<h3>Reminder</h3>
+					<div class="clearfix"></div>
+				</div>
+				<div class="x_content">
+					<div class="row">
+						<div class="col-md-6 col-sm-6 col-xs-12 form-group">
+							<div class="input-group" style="display:block;">
+								<select id="searchEqDetail" style="width: 75%;" data-bind="value: searchEQDetailId, event:{ change: getPartDetail}"></select>
+								<button style="margin-top:-6px; margin-left:-5px; height:38px; border-radius:0 25px 25px 0;" class="btn btn-default" type="button" data-bind="click: clearSearchEQDetail">Clear</button>
+							</div>
+						</div>
+					</div>
+
+					<div class="col-sm-6 col-xs-12">
+						<div class="x_panel" style="border-radius: 15px;">
+							<div class="x_title text-uppercase">
+								<div class="col-xs-6">
+									<h4 style="margin-right:20px;">Daily Reminders</h4>
+								</div>
+								<div style="float:right">
+									<ul class="nav navbar-right panel_toolbox">
+										<li>
+											<a class="collapse-link"><i class="fa fa-chevron-up"></i></a>
+										</li>
+									</ul>
+								</div>
+								<div class="clearfix"></div>
+							</div>
+							<div class="x_content ">
+								<div class="x_panel" style="overflow-x:auto; border: 0;">
+									<div class="no-print mobile-hide" style="margin-top:0%; max-height:200px; overflow-y:auto;">
+										@*<h4>Total Information</h4>*@
+										@*<form id="demo-form1" data-parsley-validate class="form-horizontal form-label-left">*@
+										<table id="tableDaily" class="table table-striped table-bordered dt-responsive dataTables_wrapper no-footer">
+											<thead>
+												<tr style="background-color:#2A3F54; color:white;">
+													<th>Equipment Tag No</th>
+													<th>Part Name</th>
+													<th>Location</th>
+												</tr>
+											</thead>
+
+											<tbody data-bind="foreach : dailyReminders">
+												<tr>
+													<td>
+														<span data-bind="text : tagNumber" class="inline-text"></span>
+													</td>
+													<td>
+														<span data-bind="text : partName" class="inline-text"></span>
+													</td>
+													<td>
+														<span data-bind="text : location" class="inline-text"></span>
+													</td>
+												</tr>
+											</tbody>
+
+										</table>
+										@*</form>*@
+									</div>
+
+
+								</div>
+							</div>
+						</div>
+						<div class="x_panel" style="border-radius: 15px;">
+							<div class="x_title text-uppercase">
+								<div class="col-xs-6">
+									<h4 style="margin-right:20px;">Monthly Reminders</h4>
+								</div>
+								<div style="float:right">
+									<ul class="nav navbar-right panel_toolbox">
+										<li>
+											<a class="collapse-link"><i class="fa fa-chevron-up"></i></a>
+										</li>
+									</ul>
+								</div>
+								<div class="clearfix"></div>
+							</div>
+							<div class="x_content ">
+								<div class="x_panel" style="overflow-x:auto; border: 0;">
+									<div class="no-print mobile-hide" style="margin-top:0%; max-height:200px; overflow-y:auto;">
+										@*<h4>Total Information</h4>*@
+										@*<form id="demo-form1" data-parsley-validate class="form-horizontal form-label-left">*@
+										<table id="tableDaily" class="table table-striped table-bordered dt-responsive dataTables_wrapper no-footer">
+											<thead>
+												<tr style="background-color:#2A3F54; color:white;">
+													<th>Equipment Tag No</th>
+													<th>Part Name</th>
+													<th>Location</th>
+												</tr>
+											</thead>
+
+											<tbody data-bind="foreach : monthlyReminders">
+												<tr>
+													<td>
+														<span data-bind="text : tagNumber" class="inline-text"></span>
+													</td>
+													<td>
+														<span data-bind="text : partName" class="inline-text"></span>
+													</td>
+													<td>
+														<span data-bind="text : location" class="inline-text"></span>
+													</td>
+												</tr>
+											</tbody>
+
+										</table>
+										@*</form>*@
+									</div>
+
+
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="col-sm-6 col-xs-12">
+						<div class="x_panel" style="border-radius: 15px;">
+							<div class="x_title text-uppercase">
+								<div class="col-xs-6">
+									<h4 style="margin-right:20px;">Weekly Reminders</h4>
+								</div>
+								<div style="float:right">
+									<ul class="nav navbar-right panel_toolbox">
+										<li>
+											<a class="collapse-link"><i class="fa fa-chevron-up"></i></a>
+										</li>
+									</ul>
+								</div>
+								<div class="clearfix"></div>
+							</div>
+							<div class="x_content ">
+								<div class="x_panel" style="overflow-x:auto; border: 0;">
+									<div class="no-print mobile-hide" style="margin-top:0%; max-height:200px; overflow-y:auto;">
+										@*<h4>Total Information</h4>*@
+										@*<form id="demo-form1" data-parsley-validate class="form-horizontal form-label-left">*@
+										<table id="tableDaily" class="table table-striped table-bordered dt-responsive dataTables_wrapper no-footer">
+											<thead>
+												<tr style="background-color:#2A3F54; color:white;">
+													<th>Equipment Tag No</th>
+													<th>Part Name</th>
+													<th>Location</th>
+												</tr>
+											</thead>
+
+											<tbody data-bind="foreach : weeklyReminders">
+												<tr>
+													<td>
+														<span data-bind="text : tagNumber" class="inline-text"></span>
+													</td>
+													<td>
+														<span data-bind="text : partName" class="inline-text"></span>
+													</td>
+													<td>
+														<span data-bind="text : location" class="inline-text"></span>
+													</td>
+												</tr>
+											</tbody>
+
+										</table>
+										@*</form>*@
+									</div>
+
+
+								</div>
+							</div>
+						</div>
+						<div class="x_panel" style="border-radius: 15px;">
+							<div class="x_title text-uppercase">
+								<div class="col-xs-6">
+									<h4 style="margin-right:20px;">Yearly Reminders</h4>
+								</div>
+								<div style="float:right">
+									<ul class="nav navbar-right panel_toolbox">
+										<li>
+											<a class="collapse-link"><i class="fa fa-chevron-up"></i></a>
+										</li>
+									</ul>
+								</div>
+								<div class="clearfix"></div>
+							</div>
+							<div class="x_content ">
+								<div class="x_panel" style="overflow-x:auto; border: 0;">
+									<div class="no-print mobile-hide" style="margin-top:0%; max-height:200px; overflow-y:auto;">
+										@*<h4>Total Information</h4>*@
+										@*<form id="demo-form1" data-parsley-validate class="form-horizontal form-label-left">*@
+										<table id="tableDaily" class="table table-striped table-bordered dt-responsive dataTables_wrapper no-footer">
+											<thead>
+												<tr style="background-color:#2A3F54; color:white;">
+													<th>Equipment Tag No</th>
+													<th>Part Name</th>
+													<th>Location</th>
+												</tr>
+											</thead>
+
+											<tbody data-bind="foreach : yearlyReminders">
+												<tr>
+													<td>
+														<span data-bind="text : tagNumber" class="inline-text"></span>
+													</td>
+													<td>
+														<span data-bind="text : partName" class="inline-text"></span>
+													</td>
+													<td>
+														<span data-bind="text : location" class="inline-text"></span>
+													</td>
+												</tr>
+											</tbody>
+
+										</table>
+										@*</form>*@
+									</div>
+
+
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="modal fade" id="insertModal" tabindex="-1" role="dialog" aria-hidden="true">
+		<div class="modal-dialog">
+			<div class="modal-content" data-bind="with: newData">
+				<div class="modal-header">
+					<button type="button" class="close" data-dismiss="modal" data-bind="click: $parent.cancelAdd">
+						<span aria-hidden="true">×</span>
+					</button>
+					<h4 class="modal-title" data-bind="text: (IdReminder() === 0 ? ('Insert Data Reminder') : ('Update Data Reminder'))"></h4>
+				</div>
+				<div class="modal-body">
+					<form class="form-horizontal calender" role="form">
+						<div class="form-group">
+							<label class="col-xs-4 control-label" style="text-align:right;">Title</label>
+							<div class="col-xs-8">
+								<select id="dropdown" class="col-xs-2 form-control" data-bind="options: $root.equipmentDetails,
+										optionsCaption: 'Choose...',
+										optionsText: 'equipmentName',
+										optionsValue: 'id',
+										value: IdEquipmentDetail"></select>
+							</div>
+						</div>
+						<div class="form-group">
+							<label class="col-xs-4 control-label" style="text-align:right;">Due Date</label>
+							<div class="col-xs-8">
+								<input style="margin-top:5px; height:40px;" type="text" class="ui-datepicker form-control" data-bind="datepicker: DueDate" />
+							</div>
+						</div>
+						<div class="form-group">
+							<label class="col-xs-4 control-label" style="text-align:right;">Description</label>
+							<div class="col-xs-8">
+								<textarea data-bind="value: Description" class="form-control" style="height:55px;" id="descr" name="descr"></textarea>
+							</div>
+						</div>
+					</form>
+				</div>
+				<div class="modal-footer">
+					<button class="btn btn-danger" data-dismiss="modal" data-bind="click: $parent.cancelAdd"><i class="fa fa-close "></i> Cancel</button>
+					<button class="btn btn-primary" data-bind="click: $parent.save"><i class="glyphicon glyphicon-check"></i> Save</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	@section Scripts{
+
+		<script src="~/vendors/monthpicker/jquery-ui.min.js"></script>
+		<script src="~/js/ifrs.reminder.js"></script>
+	}
+
+

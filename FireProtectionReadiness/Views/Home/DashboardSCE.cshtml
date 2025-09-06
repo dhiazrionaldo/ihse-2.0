@@ -1,0 +1,173 @@
+﻿@{
+    ViewData["Title"] = "Fire Protection Readiness";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div id="dashboardSCE">
+    <div id="printContent">
+		<div class="row x_panel" style="margin:0px; margin-top:8px; margin-bottom:8px; border-radius:8px;">
+			<div class="col-6">
+				<h4 class="text-uppercase"><i class="glyphicon glyphicon-stats" style="color:#ffc107;"></i> Safety Environmental Critical Equipment Summary</h4>
+			</div>
+		</div>
+		<div class="x_panel" style="margin-top:10px; border-radius: 12px;">
+			<div class="x_title">
+				<div class="row">
+					<div class="col-md-8 col-sm—8 col-xs-8">
+						
+					</div>
+					<div class="title_right col-md-4 col-sm-4 col-xs-4">
+						<div style="padding-right:0%;" class=" pull-right">
+							<button id="print" class="btn btn-default no-print mobile-hide" style="position:relative; right:0; margin-right:20px; margin-top:15px;"><i class="glyphicon glyphicon-print"></i>   Print</button>
+						</div>
+
+					</div>
+				</div>
+				<div class="clearfix"></div>
+
+			</div>
+
+			<div class="x_content">
+				<div class="row">
+					<div class="chartRadar col-md-5 col-sm-5 col-xs-6">
+						<div style="align-items:center;">
+							<div class="chart-container">
+								<canvas id="totalChartRadar"></canvas>
+							</div>
+						</div>
+					</div>
+					<div class="chartDoughnut col-md-4 col-sm-4 col-xs-6">
+						<div style="width:100%; align-items:center;">
+							<div class="chart-container" style="position: relative">
+								<canvas id="totalChartDough"></canvas>
+							</div>
+						</div>
+					</div>
+					<div class="col-md-3 col-sm-3 col-xs-12">
+						<h5>Summary Score Status</h5>
+						<div>
+							<div class="progress" data-bind="style: {'background-color': greenSummary.colorSub() }" style="border-radius: 10px;">
+								<div class="progress-bar" role="progressbar"
+									 data-bind="style: { width: (Math.round((greenSummary.count()/greenSummary.total())*100) + '%'), 'background-color': greenSummary.colorMain() }, text: (greenSummary.count() + ' / ' + greenSummary.total())"
+									 aria-valuemin="0" aria-valuemax="100" style="border-radius: 10px;"></div>
+								<div data-bind="text: (greenSummary.count() + ' / ' + greenSummary.total())" style="margin-left:2px;"></div>
+							</div>
+							<div class="progress" data-bind="style: {'background-color': yellowSummary.colorSub() }" style="border-radius: 10px;">
+								<div class="progress-bar" role="progressbar"
+									 data-bind="style: { width: (Math.round((yellowSummary.count()/yellowSummary.total())*100) + '%'), 'background-color': yellowSummary.colorMain() }, text: (yellowSummary.count() + ' / ' + yellowSummary.total())"
+									 aria-valuemin="0" aria-valuemax="100" style="border-radius: 10px;"></div>
+								<div data-bind="text: (yellowSummary.count() + ' / ' + yellowSummary.total())" style="margin-left:2px;"></div>
+							</div>
+							<div class="progress" data-bind="style: {'background-color': redSummary.colorSub() }" style="border-radius: 10px;">
+								<div class="progress-bar" role="progressbar"
+									 data-bind="style: { width: (Math.round((redSummary.count()/redSummary.total())*100) + '%'), 'background-color': redSummary.colorMain() }, text: (redSummary.count() + ' / ' + redSummary.total())"
+									 aria-valuemin="0" aria-valuemax="100" style="border-radius: 10px;"></div>
+								<div data-bind="text: (redSummary.count() + ' / ' + redSummary.total())" style="margin-left:2px;"></div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+    </div>
+
+    <div class="tableDiv x_panel" style="overflow-x:auto; border-radius: 12px;">
+		<div class="col-md-4 col-sm-4 col-xs-12 form-group" style="margin: 10px;">
+			<div class="input-group" style="display:block;">
+				<select id="searchLocation" style="width: 75%;" data-bind="value: searchLocationId, event:{ change: function() { showLoading(); getData(); }}"></select>
+				<button style="margin-top:-6px; margin-left:-5px; height:38px; border-radius:0 25px 25px 0;" class="btn btn-default" type="button" data-bind="click: clearSearchLocation">Clear</button>
+			</div>
+		</div>
+        <div class="no-print mobile-hide" style="margin-top:0%;">
+			<table id="SCEDashboardTable" class="table table-borderless dt-responsive text-nowrap">
+				<thead>
+					<tr style="background-color:#2A3F54; color:white; width: 100%;">
+						<th>Tag Number</th>
+						<th>Category Name</th>
+						<th>SECE Name</th>
+						<th>Total Score</th>
+						<th>Last Modified Date</th>
+						<th>Last Modified By</th>
+					</tr>
+					@*<tr class="tableHeader">
+						<th>Tag Number</th>
+						<th>Category Name</th>
+						<th>SCE Name</th>
+						<th>Total Score</th>
+						<th>Last Modified Date</th>
+						<th>Last Modified By</th>
+					</tr>*@
+				</thead>
+                <tbody data-bind="foreach: list">
+					<tr>
+						<td>
+							<a data-bind="text: tagNumber, attr: { href: url }"></a>
+						</td>
+						<td>
+							<span data-bind="text: categoryName"></span>
+						</td>
+						<td>
+							<span data-bind="text: SCEName"></span>
+						</td>
+						@*<td>
+							<div style="background-color:red;width:20px;height:20px;margin-bottom:10px;border-radius:50%"></div>
+						</td>*@
+						<td>
+							<span data-bind="text: percentage, style : {'background-color': percentage(), 'color': percentage()}"></span>
+						</td>
+						<td>
+							<span data-bind="text: modifiedDate"></span>
+						</td>
+						<td>
+							<span data-bind="text: modifiedBy"></span>
+						</td>
+					</tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="print-only">
+            <h4>Total Information</h4>
+			<table class="table table-responsive table-striped">
+				<thead>
+					<tr class="tableHeader">
+						<th>Tag Number</th>
+						<th>Category Name</th>
+						<th>SCE Name</th>
+						<th>Total Score</th>
+						<th>Last Modified Date</th>
+						<th>Last Modified By</th>
+					</tr>
+				</thead>
+				<tbody data-bind="foreach: list">
+					<tr>
+						<td>
+							<span data-bind="text: tagNumber"></span>
+						</td>
+						<td>
+							<span data-bind="text: categoryName"></span>
+						</td>
+						<td>
+							<a href="@Url.Action("HistorySCE","Home")" data-bind="text: SCEName"></a>
+						</td>
+						<td>
+							<span data-bind="text: percentage, style : {'background-color': percentage(), 'color': percentage()}"></span>
+						</td>
+						<td>
+							<span data-bind="text: modifiedDate"></span>
+						</td>
+						<td>
+							<span data-bind="text: modifiedBy"></span>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+        </div>
+    </div>
+</div>
+
+@section Scripts{
+	<script src="~/js/fpr.SCE.dashboard.js"></script>
+	<script src="https://cdn.datatables.net/searchpanes/2.2.0/js/dataTables.searchPanes.min.js"></script>
+	<script src="https://cdn.datatables.net/select/1.7.0/js/dataTables.select.min.js"></script>
+}

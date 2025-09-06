@@ -1,0 +1,750 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>netcoreapp2.0</TargetFramework>
+    <MvcRazorCompileOnPublish>false</MvcRazorCompileOnPublish>
+    <UserSecretsId>aspnet-FirstVetAdmin-4A4AD317-2DF8-4AB0-B736-409350FA6529</UserSecretsId>
+    <TypeScriptToolsVersion>Latest</TypeScriptToolsVersion>
+    <AssemblyName>FireProtectionReadiness</AssemblyName>
+    <StartupObject></StartupObject>
+    <ApplicationInsightsResourceId>/subscriptions/0441dc24-ce8f-4466-83bd-126a42b3c479/resourcegroups/FireProtectionReadinessResourceGroup/providers/Microsoft.Insights/components/FireProtectionReadiness</ApplicationInsightsResourceId>
+    <MvcRazorExcludeRefAssembliesFromPublish>false</MvcRazorExcludeRefAssembliesFromPublish>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="build\**" />
+    <Compile Remove="docs\**" />
+    <Compile Remove="production\**" />
+    <Compile Remove="src\**" />
+    <Compile Remove="vendors\**" />
+    <Compile Remove="wwwroot\vendors\bootstrap-timepicker-gh-pages\**" />
+    <Content Remove="build\**" />
+    <Content Remove="docs\**" />
+    <Content Remove="production\**" />
+    <Content Remove="src\**" />
+    <Content Remove="vendors\**" />
+    <Content Remove="wwwroot\vendors\bootstrap-timepicker-gh-pages\**" />
+    <EmbeddedResource Remove="build\**" />
+    <EmbeddedResource Remove="docs\**" />
+    <EmbeddedResource Remove="production\**" />
+    <EmbeddedResource Remove="src\**" />
+    <EmbeddedResource Remove="vendors\**" />
+    <EmbeddedResource Remove="wwwroot\vendors\bootstrap-timepicker-gh-pages\**" />
+    <None Remove="build\**" />
+    <None Remove="docs\**" />
+    <None Remove="production\**" />
+    <None Remove="src\**" />
+    <None Remove="vendors\**" />
+    <None Remove="wwwroot\vendors\bootstrap-timepicker-gh-pages\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Remove="DataAccess\User.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Remove="package-lock.json" />
+    <Content Remove="Views\Home\EquipmentTotalInfoFilter.cshtml" />
+    <Content Remove="Views\Home\Validation.cshtml" />
+    <Content Remove="wwwroot\js\fpr.setting.js" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Remove="Views\Account\loginbgn.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="Views\Account\loginbgn.png">
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+    <Content Include="wwwroot\vendors\parsleyjs\bower_components\bootstrap\bower.json" />
+    <Content Include="wwwroot\vendors\parsleyjs\bower_components\bootstrap\dist\css\bootstrap-theme.css" />
+    <Content Include="wwwroot\vendors\parsleyjs\bower_components\bootstrap\dist\css\bootstrap-theme.min.css" />
+    <Content Include="wwwroot\vendors\parsleyjs\bower_components\bootstrap\dist\css\bootstrap.css" />
+    <Content Include="wwwroot\vendors\parsleyjs\bower_components\bootstrap\dist\css\bootstrap.min.css" />
+    <Content Include="wwwroot\vendors\parsleyjs\bower_components\bootstrap\dist\fonts\glyphicons-halflings-regular.eot" />
+    <Content Include="wwwroot\vendors\parsleyjs\bower_components\bootstrap\dist\fonts\glyphicons-halflings-regular.ttf" />
+    <Content Include="wwwroot\vendors\parsleyjs\bower_components\bootstrap\dist\fonts\glyphicons-halflings-regular.woff" />
+    <Content Include="wwwroot\vendors\parsleyjs\bower_components\jquery\bower.json" />
+    <Content Include="wwwroot\vendors\parsleyjs\bower_components\jquery\MIT-LICENSE.txt" />
+    <Content Include="wwwroot\vendors\parsleyjs\bower_components\mocha\bower.json" />
+    <Content Include="wwwroot\vendors\parsleyjs\bower_components\mocha\mocha.css" />
+    <Content Include="wwwroot\vendors\parsleyjs\bower_components\sinonjs\bower.json" />
+    <Content Include="wwwroot\vendors\parsleyjs\bower_components\uwidget\bower.json" />
+    <Content Include="wwwroot\vendors\parsleyjs\bower_components\uwidget\uwidget.css" />
+  </ItemGroup>
+
+
+  <ItemGroup>
+    <PackageReference Include="Dapper" Version="1.60.6" />
+    <PackageReference Include="Dynamsoft.DotNet.Barcode" Version="6.5.3" />
+    <PackageReference Include="EPPlus" Version="4.5.3.1" />
+    <PackageReference Include="Gentelella" Version="1.0.2" />
+    <PackageReference Include="knockoutjs" Version="3.5.0" />
+    <PackageReference Include="Microsoft.ApplicationInsights" Version="2.13.1" />
+    <PackageReference Include="Microsoft.ApplicationInsights.AspNetCore" Version="2.13.1" />
+    <PackageReference Include="Microsoft.AspNetCore.All" Version="2.0.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.WebApiCompatShim" Version="2.0.0" />
+    <PackageReference Include="Microsoft.AspNetCore.HttpOverrides" Version="2.0.3" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="2.2.4" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="2.0.3" PrivateAssets="All" />
+    <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="2.0.4" PrivateAssets="All" />
+    <PackageReference Include="Newtonsoft.Json" Version="12.0.2" />
+    <PackageReference Include="QRCoder" Version="1.3.5" />
+    <PackageReference Include="System.ServiceModel.Duplex" Version="4.4.*" />
+    <PackageReference Include="System.ServiceModel.Http" Version="4.4.*" />
+    <PackageReference Include="System.ServiceModel.NetTcp" Version="4.4.*" />
+    <PackageReference Include="System.ServiceModel.Security" Version="4.4.*" />
+    <PackageReference Include="System.Web.Http.Common" Version="4.0.20126.16343" />
+    <PackageReference Include="WebEssentials.AspNetCore.PWA" Version="1.0.65" />
+    <PackageReference Include="ZXing.Net" Version="0.16.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <DotNetCliToolReference Include="Microsoft.EntityFrameworkCore.Tools.DotNet" Version="2.0.3" />
+    <DotNetCliToolReference Include="Microsoft.Extensions.SecretManager.Tools" Version="2.0.2" />
+    <DotNetCliToolReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Tools" Version="2.0.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\.editorconfig" Link=".editorconfig" />
+    <None Include="Views\Account\AccessDenied.cshtml" />
+    <None Include="Views\Account\ConfirmEmail.cshtml" />
+    <None Include="Views\Account\ExternalLogin.cshtml" />
+    <None Include="Views\Account\ForgotPassword.cshtml" />
+    <None Include="Views\Account\ForgotPasswordConfirmation.cshtml" />
+    <None Include="Views\Account\Lockout.cshtml" />
+    <None Include="Views\Account\Login.cshtml" />
+    <None Include="Views\Account\LoginWith2fa.cshtml" />
+    <None Include="Views\Account\LoginWithRecoveryCode.cshtml" />
+    <None Include="Views\Account\Register.cshtml" />
+    <None Include="Views\Account\ResetPassword.cshtml" />
+    <None Include="Views\Account\ResetPasswordConfirmation.cshtml" />
+    <None Include="Views\Account\SignedOut.cshtml" />
+    <None Include="Views\Home\About.cshtml" />
+    <None Include="Views\Home\Contact.cshtml" />
+    <None Include="Views\Home\Human.cshtml" />
+    <None Include="Views\Home\EquipmentTotalInfoFilter.cshtml" />
+    <None Include="Views\Home\Validation.cshtml" />
+    <None Include="Views\Home\Index.cshtml" />
+    <None Include="Views\Home\Procedure.cshtml" />
+    <None Include="Views\Manage\ChangePassword.cshtml" />
+    <None Include="Views\Manage\Disable2fa.cshtml" />
+    <None Include="Views\Manage\EnableAuthenticator.cshtml" />
+    <None Include="Views\Manage\ExternalLogins.cshtml" />
+    <None Include="Views\Manage\GenerateRecoveryCodes.cshtml" />
+    <None Include="Views\Manage\Index.cshtml" />
+    <None Include="Views\Manage\ResetAuthenticator.cshtml" />
+    <None Include="Views\Manage\SetPassword.cshtml" />
+    <None Include="Views\Manage\ShowRecoveryCodes.cshtml" />
+    <None Include="Views\Manage\TwoFactorAuthentication.cshtml" />
+    <None Include="Views\Manage\_Layout.cshtml" />
+    <None Include="Views\Manage\_ManageNav.cshtml" />
+    <None Include="Views\Manage\_StatusMessage.cshtml" />
+    <None Include="Views\Manage\_ViewImports.cshtml" />
+    <None Include="Views\Procedure\Index.cshtml" />
+    <None Include="Views\Setting\Index.cshtml" />
+    <None Include="Views\Shared\Error.cshtml" />
+    <None Include="Views\Shared\_Layout.cshtml" />
+    <None Include="Views\Shared\_LoginPartial.cshtml" />
+    <None Include="Views\Shared\_ValidationScriptsPartial.cshtml" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\.codeclimate.yml" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\.editorconfig" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\.eslintignore" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\.eslintrc.yml" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\.github\ISSUE_TEMPLATE.md" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\.github\ISSUE_TEMPLATE\BUG.md" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\.github\ISSUE_TEMPLATE\DOCS.md" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\.github\ISSUE_TEMPLATE\FEATURE.md" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\.github\ISSUE_TEMPLATE\SUPPORT.md" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\.github\PULL_REQUEST_TEMPLATE.md" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\.gitignore" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\.htmllintrc" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\.travis.yml" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\docs\axes\cartesian\category.md" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\docs\axes\cartesian\linear.md" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\docs\axes\cartesian\logarithmic.md" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\docs\axes\cartesian\README.md" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\docs\axes\cartesian\time.md" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\docs\axes\labelling.md" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\docs\axes\radial\linear.md" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\docs\axes\radial\README.md" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\docs\axes\README.md" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\docs\axes\styling.md" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\docs\charts\area.md" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\docs\charts\bar.md" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\docs\charts\bubble.md" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\docs\charts\doughnut.md" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\docs\charts\line.md" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\docs\charts\mixed.md" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\docs\charts\polar.md" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\docs\charts\radar.md" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\docs\charts\README.md" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\docs\charts\scatter.md" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\docs\configuration\animations.md" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\docs\configuration\elements.md" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\docs\configuration\layout.md" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\docs\configuration\legend.md" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\docs\configuration\README.md" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\docs\configuration\title.md" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\docs\configuration\tooltip.md" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\docs\developers\api.md" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\docs\developers\axes.md" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\docs\developers\charts.md" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\docs\developers\contributing.md" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\docs\developers\plugins.md" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\docs\developers\README.md" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\docs\developers\updates.md" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\docs\general\accessibility.md" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\docs\general\colors.md" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\docs\general\device-pixel-ratio.md" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\docs\general\fonts.md" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\docs\general\interactions\events.md" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\docs\general\interactions\modes.md" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\docs\general\interactions\README.md" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\docs\general\options.md" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\docs\general\README.md" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\docs\general\responsive.md" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\docs\getting-started\installation.md" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\docs\getting-started\integration.md" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\docs\getting-started\README.md" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\docs\getting-started\usage.md" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\docs\notes\comparison.md" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\docs\notes\extensions.md" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\docs\notes\license.md" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\docs\notes\README.md" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\docs\README.md" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\docs\SUMMARY.md" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\gulpfile.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\karma.conf.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\LICENSE.md" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\MAINTAINING.md" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\README.md" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\rollup.config.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\rollup.plugins.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\samples\.eslintrc.yml" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\samples\advanced\content-security-policy.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\samples\charts\area\analyser.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\samples\logo.svg" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\samples\samples.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\samples\utils.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\scripts\deploy.sh" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\scripts\release.sh" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\src\adapters\adapter.moment.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\src\adapters\index.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\src\controllers\controller.bar.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\src\controllers\controller.bubble.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\src\controllers\controller.doughnut.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\src\controllers\controller.horizontalBar.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\src\controllers\controller.line.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\src\controllers\controller.pie.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\src\controllers\controller.polarArea.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\src\controllers\controller.radar.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\src\controllers\controller.scatter.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\src\controllers\index.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\src\core\core.adapters.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\src\core\core.animation.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\src\core\core.animations.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\src\core\core.controller.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\src\core\core.datasetController.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\src\core\core.defaults.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\src\core\core.element.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\src\core\core.helpers.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\src\core\core.interaction.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\src\core\core.layouts.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\src\core\core.plugins.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\src\core\core.scale.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\src\core\core.scaleService.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\src\core\core.ticks.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\src\core\core.tooltip.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\src\elements\element.arc.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\src\elements\element.line.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\src\elements\element.point.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\src\elements\element.rectangle.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\src\elements\index.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\src\helpers\helpers.canvas.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\src\helpers\helpers.core.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\src\helpers\helpers.easing.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\src\helpers\helpers.options.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\src\helpers\index.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\src\index.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\src\platforms\platform.basic.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\src\platforms\platform.dom.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\src\platforms\platform.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\src\plugins\index.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\src\plugins\plugin.filler.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\src\plugins\plugin.legend.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\src\plugins\plugin.title.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\src\scales\index.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\src\scales\scale.category.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\src\scales\scale.linear.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\src\scales\scale.linearbase.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\src\scales\scale.logarithmic.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\src\scales\scale.radialLinear.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\src\scales\scale.time.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\.eslintrc.yml" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\context.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\fixture.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\fixtures\controller.bar\backgroundColor\indexable.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\fixtures\controller.bar\backgroundColor\scriptable.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\fixtures\controller.bar\backgroundColor\value.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\fixtures\controller.bar\borderColor\indexable.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\fixtures\controller.bar\borderColor\scriptable.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\fixtures\controller.bar\borderColor\value.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\fixtures\controller.bar\borderSkipped\indexable.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\fixtures\controller.bar\borderSkipped\scriptable.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\fixtures\controller.bar\borderSkipped\value.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\fixtures\controller.bar\borderWidth\indexable-object.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\fixtures\controller.bar\borderWidth\indexable.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\fixtures\controller.bar\borderWidth\negative.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\fixtures\controller.bar\borderWidth\object.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\fixtures\controller.bar\borderWidth\scriptable-object.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\fixtures\controller.bar\borderWidth\scriptable.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\fixtures\controller.bar\borderWidth\value.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\fixtures\controller.bar\chart-area-clip.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\fixtures\controller.bar\horizontal-borders.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\fixtures\controller.bubble\radius-scriptable.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\fixtures\controller.doughnut\backgroundColor\indexable.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\fixtures\controller.doughnut\backgroundColor\scriptable.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\fixtures\controller.doughnut\backgroundColor\value.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\fixtures\controller.doughnut\borderAlign\indexable.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\fixtures\controller.doughnut\borderAlign\scriptable.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\fixtures\controller.doughnut\borderAlign\value.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\fixtures\controller.doughnut\borderColor\indexable.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\fixtures\controller.doughnut\borderColor\scriptable.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\fixtures\controller.doughnut\borderColor\value.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\fixtures\controller.doughnut\borderWidth\indexable.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\fixtures\controller.doughnut\borderWidth\scriptable.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\fixtures\controller.doughnut\borderWidth\value.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\fixtures\controller.line\backgroundColor\indexable.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\fixtures\controller.line\backgroundColor\scriptable.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\fixtures\controller.line\backgroundColor\value.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\fixtures\controller.line\borderColor\indexable.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\fixtures\controller.line\borderColor\scriptable.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\fixtures\controller.line\borderColor\value.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\fixtures\controller.line\borderWidth\indexable.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\fixtures\controller.line\borderWidth\scriptable.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\fixtures\controller.line\borderWidth\value.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\fixtures\controller.line\pointStyle\indexable.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\fixtures\controller.line\pointStyle\scriptable.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\fixtures\controller.line\pointStyle\value.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\fixtures\controller.line\radius\indexable.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\fixtures\controller.line\radius\scriptable.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\fixtures\controller.line\radius\value.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\fixtures\controller.line\rotation\indexable.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\fixtures\controller.line\rotation\scriptable.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\fixtures\controller.line\rotation\value.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\fixtures\controller.polarArea\backgroundColor\indexable-dataset.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\fixtures\controller.polarArea\backgroundColor\indexable-element-options.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\fixtures\controller.polarArea\backgroundColor\scriptable-dataset.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\fixtures\controller.polarArea\backgroundColor\scriptable-element-options.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\fixtures\controller.polarArea\backgroundColor\value-dataset.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\fixtures\controller.polarArea\backgroundColor\value-element-options.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\fixtures\controller.polarArea\borderAlign\indexable-dataset.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\fixtures\controller.polarArea\borderAlign\indexable-element-options.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\fixtures\controller.polarArea\borderAlign\scriptable-dataset.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\fixtures\controller.polarArea\borderAlign\scriptable-element-options.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\fixtures\controller.polarArea\borderAlign\value-dataset.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\fixtures\controller.polarArea\borderAlign\value-element-options.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\fixtures\controller.polarArea\borderColor\indexable-dataset.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\fixtures\controller.polarArea\borderColor\indexable-element-options.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\fixtures\controller.polarArea\borderColor\scriptable-dataset.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\fixtures\controller.polarArea\borderColor\scriptable-element-options.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\fixtures\controller.polarArea\borderColor\value-dataset.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\fixtures\controller.polarArea\borderColor\value-element-options.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\fixtures\controller.polarArea\borderWidth\indexable-dataset.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\fixtures\controller.polarArea\borderWidth\indexable-element-options.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\fixtures\controller.polarArea\borderWidth\scriptable-dataset.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\fixtures\controller.polarArea\borderWidth\scriptable-element-options.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\fixtures\controller.polarArea\borderWidth\value-dataset.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\fixtures\controller.polarArea\borderWidth\value-element-options.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\fixtures\controller.radar\backgroundColor\indexable.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\fixtures\controller.radar\backgroundColor\scriptable.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\fixtures\controller.radar\backgroundColor\value.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\fixtures\controller.radar\borderColor\indexable.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\fixtures\controller.radar\borderColor\scriptable.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\fixtures\controller.radar\borderColor\value.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\fixtures\controller.radar\borderWidth\indexable.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\fixtures\controller.radar\borderWidth\scriptable.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\fixtures\controller.radar\borderWidth\value.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\fixtures\controller.radar\pointStyle\indexable.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\fixtures\controller.radar\pointStyle\scriptable.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\fixtures\controller.radar\pointStyle\value.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\fixtures\controller.radar\radius\indexable.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\fixtures\controller.radar\radius\scriptable.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\fixtures\controller.radar\radius\value.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\fixtures\controller.radar\rotation\indexable.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\fixtures\controller.radar\rotation\scriptable.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\fixtures\controller.radar\rotation\value.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\fixtures\core.tooltip\opacity.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\fixtures\element.point\rotation.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\fixtures\helpers.canvas\rounded-rect.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\index.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\matchers.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\specs\controller.bar.tests.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\specs\controller.bubble.tests.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\specs\controller.doughnut.tests.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\specs\controller.line.tests.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\specs\controller.polarArea.tests.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\specs\controller.radar.tests.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\specs\controller.scatter.test.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\specs\core.controller.tests.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\specs\core.datasetController.tests.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\specs\core.element.tests.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\specs\core.helpers.tests.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\specs\core.interaction.tests.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\specs\core.layouts.tests.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\specs\core.plugin.tests.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\specs\core.scale.tests.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\specs\core.scaleService.tests.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\specs\core.ticks.tests.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\specs\core.tooltip.tests.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\specs\element.arc.tests.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\specs\element.line.tests.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\specs\element.point.tests.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\specs\element.rectangle.tests.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\specs\global.defaults.tests.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\specs\global.deprecations.tests.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\specs\global.namespace.tests.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\specs\helpers.canvas.tests.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\specs\helpers.core.tests.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\specs\helpers.easing.tests.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\specs\helpers.options.tests.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\specs\platform.dom.tests.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\specs\plugin.filler.tests.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\specs\plugin.legend.tests.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\specs\plugin.title.tests.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\specs\scale.category.tests.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\specs\scale.linear.tests.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\specs\scale.logarithmic.tests.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\specs\scale.radialLinear.tests.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\specs\scale.time.tests.js" />
+    <None Include="wwwroot\vendors\Chart.js-2.8.0\test\utils.js" />
+    <None Include="wwwroot\vendors\Chart.js\.codeclimate.yml" />
+    <None Include="wwwroot\vendors\Chart.js\.editorconfig" />
+    <None Include="wwwroot\vendors\Chart.js\.eslintignore" />
+    <None Include="wwwroot\vendors\Chart.js\.eslintrc" />
+    <None Include="wwwroot\vendors\Chart.js\.github\ISSUE_TEMPLATE.md" />
+    <None Include="wwwroot\vendors\Chart.js\.github\PULL_REQUEST_TEMPLATE.md" />
+    <None Include="wwwroot\vendors\Chart.js\.gitignore" />
+    <None Include="wwwroot\vendors\Chart.js\.travis.yml" />
+    <None Include="wwwroot\vendors\Chart.js\config.jshintrc" />
+    <None Include="wwwroot\vendors\Chart.js\CONTRIBUTING.md" />
+    <None Include="wwwroot\vendors\Chart.js\dist\Chart.bundle.js" />
+    <None Include="wwwroot\vendors\Chart.js\dist\Chart.bundle.min.js" />
+    <None Include="wwwroot\vendors\Chart.js\dist\Chart.js" />
+    <None Include="wwwroot\vendors\Chart.js\dist\Chart.min.js" />
+    <None Include="wwwroot\vendors\Chart.js\docs\00-Getting-Started.md" />
+    <None Include="wwwroot\vendors\Chart.js\docs\01-Chart-Configuration.md" />
+    <None Include="wwwroot\vendors\Chart.js\docs\02-Scales.md" />
+    <None Include="wwwroot\vendors\Chart.js\docs\03-Line-Chart.md" />
+    <None Include="wwwroot\vendors\Chart.js\docs\04-Bar-Chart.md" />
+    <None Include="wwwroot\vendors\Chart.js\docs\05-Radar-Chart.md" />
+    <None Include="wwwroot\vendors\Chart.js\docs\06-Polar-Area-Chart.md" />
+    <None Include="wwwroot\vendors\Chart.js\docs\07-Pie-Doughnut-Chart.md" />
+    <None Include="wwwroot\vendors\Chart.js\docs\08-Bubble-Chart.md" />
+    <None Include="wwwroot\vendors\Chart.js\docs\09-Advanced.md" />
+    <None Include="wwwroot\vendors\Chart.js\docs\10-Notes.md" />
+    <None Include="wwwroot\vendors\Chart.js\gulpfile.js" />
+    <None Include="wwwroot\vendors\Chart.js\karma.conf.ci.js" />
+    <None Include="wwwroot\vendors\Chart.js\karma.conf.js" />
+    <None Include="wwwroot\vendors\Chart.js\karma.coverage.conf.js" />
+    <None Include="wwwroot\vendors\Chart.js\LICENSE.md" />
+    <None Include="wwwroot\vendors\Chart.js\README.md" />
+    <None Include="wwwroot\vendors\Chart.js\src\chart.js" />
+    <None Include="wwwroot\vendors\Chart.js\src\charts\Chart.Bar.js" />
+    <None Include="wwwroot\vendors\Chart.js\src\charts\Chart.Bubble.js" />
+    <None Include="wwwroot\vendors\Chart.js\src\charts\Chart.Doughnut.js" />
+    <None Include="wwwroot\vendors\Chart.js\src\charts\Chart.Line.js" />
+    <None Include="wwwroot\vendors\Chart.js\src\charts\Chart.PolarArea.js" />
+    <None Include="wwwroot\vendors\Chart.js\src\charts\Chart.Radar.js" />
+    <None Include="wwwroot\vendors\Chart.js\src\charts\Chart.Scatter.js" />
+    <None Include="wwwroot\vendors\Chart.js\src\controllers\controller.bar.js" />
+    <None Include="wwwroot\vendors\Chart.js\src\controllers\controller.bubble.js" />
+    <None Include="wwwroot\vendors\Chart.js\src\controllers\controller.doughnut.js" />
+    <None Include="wwwroot\vendors\Chart.js\src\controllers\controller.line.js" />
+    <None Include="wwwroot\vendors\Chart.js\src\controllers\controller.polarArea.js" />
+    <None Include="wwwroot\vendors\Chart.js\src\controllers\controller.radar.js" />
+    <None Include="wwwroot\vendors\Chart.js\src\core\core.animation.js" />
+    <None Include="wwwroot\vendors\Chart.js\src\core\core.controller.js" />
+    <None Include="wwwroot\vendors\Chart.js\src\core\core.datasetController.js" />
+    <None Include="wwwroot\vendors\Chart.js\src\core\core.element.js" />
+    <None Include="wwwroot\vendors\Chart.js\src\core\core.helpers.js" />
+    <None Include="wwwroot\vendors\Chart.js\src\core\core.js" />
+    <None Include="wwwroot\vendors\Chart.js\src\core\core.layoutService.js" />
+    <None Include="wwwroot\vendors\Chart.js\src\core\core.legend.js" />
+    <None Include="wwwroot\vendors\Chart.js\src\core\core.plugin.js" />
+    <None Include="wwwroot\vendors\Chart.js\src\core\core.scale.js" />
+    <None Include="wwwroot\vendors\Chart.js\src\core\core.scaleService.js" />
+    <None Include="wwwroot\vendors\Chart.js\src\core\core.title.js" />
+    <None Include="wwwroot\vendors\Chart.js\src\core\core.tooltip.js" />
+    <None Include="wwwroot\vendors\Chart.js\src\elements\element.arc.js" />
+    <None Include="wwwroot\vendors\Chart.js\src\elements\element.line.js" />
+    <None Include="wwwroot\vendors\Chart.js\src\elements\element.point.js" />
+    <None Include="wwwroot\vendors\Chart.js\src\elements\element.rectangle.js" />
+    <None Include="wwwroot\vendors\Chart.js\src\scales\scale.category.js" />
+    <None Include="wwwroot\vendors\Chart.js\src\scales\scale.linear.js" />
+    <None Include="wwwroot\vendors\Chart.js\src\scales\scale.logarithmic.js" />
+    <None Include="wwwroot\vendors\Chart.js\src\scales\scale.radialLinear.js" />
+    <None Include="wwwroot\vendors\Chart.js\src\scales\scale.time.js" />
+    <None Include="wwwroot\vendors\Chart.js\test\controller.bar.tests.js" />
+    <None Include="wwwroot\vendors\Chart.js\test\controller.bubble.tests.js" />
+    <None Include="wwwroot\vendors\Chart.js\test\controller.doughnut.tests.js" />
+    <None Include="wwwroot\vendors\Chart.js\test\controller.line.tests.js" />
+    <None Include="wwwroot\vendors\Chart.js\test\controller.polarArea.tests.js" />
+    <None Include="wwwroot\vendors\Chart.js\test\controller.radar.tests.js" />
+    <None Include="wwwroot\vendors\Chart.js\test\core.element.tests.js" />
+    <None Include="wwwroot\vendors\Chart.js\test\core.helpers.tests.js" />
+    <None Include="wwwroot\vendors\Chart.js\test\core.layoutService.tests.js" />
+    <None Include="wwwroot\vendors\Chart.js\test\core.legend.tests.js" />
+    <None Include="wwwroot\vendors\Chart.js\test\core.plugin.tests.js" />
+    <None Include="wwwroot\vendors\Chart.js\test\core.scaleService.tests.js" />
+    <None Include="wwwroot\vendors\Chart.js\test\core.title.tests.js" />
+    <None Include="wwwroot\vendors\Chart.js\test\defaultConfig.tests.js" />
+    <None Include="wwwroot\vendors\Chart.js\test\element.arc.tests.js" />
+    <None Include="wwwroot\vendors\Chart.js\test\element.line.tests.js" />
+    <None Include="wwwroot\vendors\Chart.js\test\element.point.tests.js" />
+    <None Include="wwwroot\vendors\Chart.js\test\element.rectangle.tests.js" />
+    <None Include="wwwroot\vendors\Chart.js\test\mockContext.js" />
+    <None Include="wwwroot\vendors\Chart.js\test\scale.category.tests.js" />
+    <None Include="wwwroot\vendors\Chart.js\test\scale.linear.tests.js" />
+    <None Include="wwwroot\vendors\Chart.js\test\scale.logarithmic.tests.js" />
+    <None Include="wwwroot\vendors\Chart.js\test\scale.radialLinear.tests.js" />
+    <None Include="wwwroot\vendors\Chart.js\test\scale.time.tests.js" />
+    <None Include="wwwroot\vendors\echarts\.github\CONTRIBUTING.md" />
+    <None Include="wwwroot\vendors\echarts\.github\ISSUE_TEMPLATE.md" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\bootstrap\dist\fonts\glyphicons-halflings-regular.svg" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\bootstrap\dist\js\bootstrap.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\bootstrap\dist\js\bootstrap.min.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\bootstrap\DOCS-LICENSE" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\bootstrap\js\affix.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\bootstrap\js\alert.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\bootstrap\js\button.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\bootstrap\js\carousel.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\bootstrap\js\collapse.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\bootstrap\js\dropdown.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\bootstrap\js\modal.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\bootstrap\js\popover.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\bootstrap\js\scrollspy.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\bootstrap\js\tab.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\bootstrap\js\tooltip.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\bootstrap\js\transition.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\bootstrap\less\alerts.less" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\bootstrap\less\badges.less" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\bootstrap\less\bootstrap.less" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\bootstrap\less\breadcrumbs.less" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\bootstrap\less\button-groups.less" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\bootstrap\less\buttons.less" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\bootstrap\less\carousel.less" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\bootstrap\less\close.less" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\bootstrap\less\code.less" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\bootstrap\less\component-animations.less" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\bootstrap\less\dropdowns.less" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\bootstrap\less\forms.less" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\bootstrap\less\glyphicons.less" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\bootstrap\less\grid.less" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\bootstrap\less\input-groups.less" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\bootstrap\less\jumbotron.less" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\bootstrap\less\labels.less" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\bootstrap\less\list-group.less" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\bootstrap\less\media.less" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\bootstrap\less\mixins.less" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\bootstrap\less\modals.less" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\bootstrap\less\navbar.less" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\bootstrap\less\navs.less" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\bootstrap\less\normalize.less" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\bootstrap\less\pager.less" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\bootstrap\less\pagination.less" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\bootstrap\less\panels.less" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\bootstrap\less\popovers.less" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\bootstrap\less\print.less" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\bootstrap\less\progress-bars.less" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\bootstrap\less\responsive-utilities.less" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\bootstrap\less\scaffolding.less" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\bootstrap\less\tables.less" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\bootstrap\less\theme.less" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\bootstrap\less\thumbnails.less" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\bootstrap\less\tooltip.less" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\bootstrap\less\type.less" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\bootstrap\less\utilities.less" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\bootstrap\less\variables.less" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\bootstrap\less\wells.less" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\bootstrap\LICENSE" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\bootstrap\LICENSE-MIT" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\expect.js\index.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\expect.js\Makefile" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\expect.js\support\jquery.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\jquery\dist\jquery.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\jquery\dist\jquery.min.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\jquery\dist\jquery.min.map" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\jquery\src\ajax.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\jquery\src\ajax\jsonp.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\jquery\src\ajax\load.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\jquery\src\ajax\parseJSON.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\jquery\src\ajax\parseXML.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\jquery\src\ajax\script.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\jquery\src\ajax\var\nonce.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\jquery\src\ajax\var\rquery.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\jquery\src\ajax\xhr.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\jquery\src\attributes.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\jquery\src\attributes\attr.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\jquery\src\attributes\classes.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\jquery\src\attributes\prop.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\jquery\src\attributes\support.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\jquery\src\attributes\val.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\jquery\src\callbacks.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\jquery\src\core.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\jquery\src\core\access.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\jquery\src\core\init.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\jquery\src\core\parseHTML.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\jquery\src\core\ready.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\jquery\src\core\var\rsingleTag.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\jquery\src\css.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\jquery\src\css\addGetHookIf.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\jquery\src\css\curCSS.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\jquery\src\css\defaultDisplay.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\jquery\src\css\hiddenVisibleSelectors.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\jquery\src\css\support.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\jquery\src\css\swap.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\jquery\src\css\var\cssExpand.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\jquery\src\css\var\getStyles.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\jquery\src\css\var\isHidden.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\jquery\src\css\var\rmargin.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\jquery\src\css\var\rnumnonpx.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\jquery\src\data.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\jquery\src\data\accepts.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\jquery\src\data\Data.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\jquery\src\data\var\data_priv.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\jquery\src\data\var\data_user.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\jquery\src\deferred.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\jquery\src\deprecated.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\jquery\src\dimensions.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\jquery\src\effects.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\jquery\src\effects\animatedSelector.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\jquery\src\effects\Tween.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\jquery\src\event.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\jquery\src\event\ajax.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\jquery\src\event\alias.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\jquery\src\event\support.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\jquery\src\exports\amd.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\jquery\src\exports\global.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\jquery\src\intro.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\jquery\src\jquery.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\jquery\src\manipulation.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\jquery\src\manipulation\support.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\jquery\src\manipulation\var\rcheckableType.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\jquery\src\manipulation\_evalUrl.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\jquery\src\offset.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\jquery\src\outro.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\jquery\src\queue.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\jquery\src\queue\delay.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\jquery\src\selector-native.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\jquery\src\selector-sizzle.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\jquery\src\selector.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\jquery\src\serialize.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\jquery\src\sizzle\dist\sizzle.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\jquery\src\sizzle\dist\sizzle.min.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\jquery\src\sizzle\dist\sizzle.min.map" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\jquery\src\traversing.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\jquery\src\traversing\findFilter.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\jquery\src\traversing\var\rneedsContext.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\jquery\src\var\arr.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\jquery\src\var\class2type.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\jquery\src\var\concat.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\jquery\src\var\hasOwn.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\jquery\src\var\indexOf.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\jquery\src\var\pnum.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\jquery\src\var\push.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\jquery\src\var\rnotwhite.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\jquery\src\var\slice.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\jquery\src\var\strundefined.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\jquery\src\var\support.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\jquery\src\var\toString.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\jquery\src\wrap.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\mocha\LICENSE" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\mocha\media\logo.svg" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\mocha\mocha.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\mocha\scripts\ensure-compatible-npm.sh" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\sinonjs\sinon.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\uwidget\LICENSE" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\uwidget\uwidget.js" />
+    <None Include="wwwroot\vendors\parsleyjs\bower_components\uwidget\uwidget.less" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Update="Views\Home\UnsafeActConditionHistory.cshtml">
+      <Pack>$(IncludeRazorContentInPack)</Pack>
+    </Content>
+    <Content Update="Views\Home\UnsafeActCondition.cshtml">
+      <Pack>$(IncludeRazorContentInPack)</Pack>
+    </Content>
+    <Content Update="Views\Home\IncidentReportNewHistory.cshtml">
+      <Pack>$(IncludeRazorContentInPack)</Pack>
+    </Content>
+    <Content Update="Views\Home\IncidentReportNew.cshtml">
+      <Pack>$(IncludeRazorContentInPack)</Pack>
+    </Content>
+    <Content Update="Views\Shared\_Layout.cshtml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Update="wwwroot\vendors\Chart.js-2.8.0\dist\Chart.bundle-2.8.0.js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Update="wwwroot\vendors\Chart.js-2.8.0\dist\Chart.bundle-2.8.0.min.js">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Update="wwwroot\vendors\Chart.js-2.8.0\dist\Chart-2.8.0.css">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Update="wwwroot\vendors\Chart.js-2.8.0\dist\Chart-2.8.0.js">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Update="wwwroot\vendors\Chart.js-2.8.0\dist\Chart-2.8.0.min.css">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Update="wwwroot\vendors\Chart.js-2.8.0\dist\Chart-2.8.0.min.js">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <ItemGroup>
+    <WCFMetadata Include="Connected Services" />
+  </ItemGroup>
+
+  <PropertyGroup Condition="'$(Configuration)' == 'Debug'">
+    <TypeScriptTarget>ES5</TypeScriptTarget>
+    <TypeScriptJSXEmit>None</TypeScriptJSXEmit>
+    <TypeScriptModuleKind />
+    <TypeScriptCompileOnSaveEnabled>True</TypeScriptCompileOnSaveEnabled>
+    <TypeScriptNoImplicitAny>False</TypeScriptNoImplicitAny>
+    <TypeScriptRemoveComments>False</TypeScriptRemoveComments>
+    <TypeScriptOutFile />
+    <TypeScriptOutDir />
+    <TypeScriptGeneratesDeclarations>False</TypeScriptGeneratesDeclarations>
+    <TypeScriptNoEmitOnError>True</TypeScriptNoEmitOnError>
+    <TypeScriptSourceMap>True</TypeScriptSourceMap>
+    <TypeScriptMapRoot />
+    <TypeScriptSourceRoot />
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
+    <DebugType>full</DebugType>
+    <DebugSymbols>true</DebugSymbols>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
+    <DebugType>full</DebugType>
+    <DebugSymbols>true</DebugSymbols>
+  </PropertyGroup>
+  
+  <ItemGroup>
+    <PackageReference Include="Microsoft.ApplicationInsights.AspNetCore" Version="2.13.1" />
+  </ItemGroup>
+
+   <ItemGroup>
+    <Folder Include="App_Data\Uploads\" />
+  </ItemGroup> 
+  
+  <ProjectExtensions><VisualStudio><UserProperties appsettings_1json__JsonSchema="http://json.schemastore.org/asmdef" /></VisualStudio></ProjectExtensions>
+
+</Project>

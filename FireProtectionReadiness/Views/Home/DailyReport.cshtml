@@ -1,0 +1,407 @@
+﻿
+@{
+    ViewData["Title"] = "DailyReport";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    // Get authentication status and role information from server-side code
+    bool isAuthenticated = User.Identity.IsAuthenticated;
+    bool isAdmin = User.IsInRole("admin");
+}
+
+<div id="dailyReport">
+    <div class="row x_panel" style="margin:0px; margin-top:8px; margin-bottom:8px; border-radius:12px;">
+		<div class="col-xs-12 text-uppercase">
+			<h4><i class="glyphicon glyphicon-list-alt" style="color:#286090;"></i> Fire Shift Daily Report</h4>
+		</div>
+	</div>
+    <div class="col-xs-12 text-uppercase" style="padding:0;">
+        <div class="col-sm-4 col-xs-12" style="padding-left:0;">
+			<div class="x_panel" style="border-radius:12px; background-color:white;">
+				<div class="x_content">
+                    <h5 style="color:#646464; font-weight:700;">Total</h5>
+                    <h3 data-bind="text: dailyReportList().length" style="color:#646464; font-weight:700;"></h3>
+                    <i class="glyphicon glyphicon-list-alt" style="color:#4682A9; position:absolute; right:0; font-size:40px; margin:12px;"></i>
+				</div>
+			</div>
+		</div>
+    </div>
+	<div class="x_panel" style="margin-top:10px; border-radius:12px;">
+        <div class="x_title">
+            <div class="row">
+                <h4 class="text-uppercase">Shift Daily Report</h4>
+                <div class="col-md-4 col-sm-4 col-xs-12 form-group" style="margin: 10px;">
+                    <div class="input-group" style="display:block;">
+                        <select id="searchLocation" style="width: 75%;" data-bind="value: searchLocationId, event:{ change: function() { showLoading(); getListReport(); }}"></select>
+                        <button style="margin-top:-6px; margin-left:-5px; height:38px; border-radius:0 25px 25px 0;" class="btn btn-default" type="button" data-bind="click: clearSearchLocation">Clear</button>
+                    </div>
+                </div>
+				@if (User.Identity.IsAuthenticated)
+				{
+					@if (User.IsInRole("user") || User.IsInRole("admin") || User.IsInRole("operator"))
+					{
+                <button class="btn btn-primary pull-right" data-bind="click: newReport">Add New Data</button>
+					}
+				}
+            </div>
+            
+            <br />
+            <div class="row">
+                <table id="report" class="table table-borderless dt-responsive text-nowrap">
+                    <thead>
+                        <tr style="background-color:#2A3F54; color:white;">
+                            <th>Date</th>
+                            <th>Shift</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody data-bind="foreach: dailyReportList">
+						<tr>
+                            <td data-bind="text: date"></td>
+                            <td data-bind="text: shift"></td>
+							@*<td>
+                                <button class="btn btn-primary" data-bind="click: $root.preview">Add Excel</button>
+                                <button class="btn btn-primary" data-bind="click: $root.previewActivity">Preview Activity</button>
+                                @if (User.Identity.IsAuthenticated)
+                                {
+                                    @if (User.IsInRole("admin"))
+                                    {
+                                        <button class="btn btn-danger" data-bind="click: $root.delete">Delete</button>
+                                    }
+                                }
+                                <button class="btn btn-primary" data-bind="click: $root.getExcelFile, visible: fileName">Preview Excel File</button>
+							</td>*@
+                            <td data-bind="html: $root.renderButtons($data)"></td>
+
+						</tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="modal fade" role="dialog" id="newData">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content" data-bind="with: dailyReport">
+                <div class="modal-header">
+                    Fire Shift Daily Report Input
+                    <button type="button" class="col-md-2 col-sm-2 col-xs-2 pull-right close" data-dismiss="modal" style="text-align: right;">&times;</button>
+                </div>
+
+                <div class="modal-body">
+                    <h4 style="border-bottom: 4px solid #ddd; margin-bottom:10px;">Shift Duty</h4>
+                    <table class="table">
+                        <tbody>
+                            <tr>
+								<td style="width:100px;">
+                                    <label>Shift :</label>
+                                </td>
+                                <td>
+									<select id="shiftA" data-bind="visible: edit, options: $root.shiftAOptions, value: shiftA, event: { change: $root.changeShift }"></select>
+									<select id="shiftB" data-bind="visible: edit, options: $root.shiftBOptions, value: shiftB, event: { change: $root.changeShift }"></select>
+                                    <span data-bind="hidden: edit, text: shift"></span>
+                                </td>
+								<td style="width:100px;">
+									<label>Fireman 1 :</label>
+                                </td>
+                                <td>
+                                    <input id="fireman" type="text" data-bind="visible: edit, value: fireman" />
+                                    <span data-bind="hidden: edit, text: fireman"></span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <label>Date :</label>
+                                </td>
+                                <td>
+                                    <input id="shiftDate" type="date" data-bind="visible: edit, value: date" />
+                                    <span data-bind="hidden: edit, text: date"></span>
+                                </td>
+                                <td>
+									<label>Fireman 2 :</label>
+                                </td>
+                                <td>
+                                    <input id="helper1" type="text" data-bind="visible: edit, value: helper1" />
+                                    <span data-bind="hidden: edit, text: helper1"></span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <label>Leader :</label>
+                                </td>
+                                <td>
+                                    <input id="leader" type="text" data-bind="visible: edit, value: leader" />
+                                    <span data-bind="hidden: edit, text: leader"></span>
+                                </td>
+                                <td>
+									<label>Helper 1 :</label>
+                                </td>
+                                <td>
+                                    <input id="helper2" type="text" data-bind="visible: edit, value: helper2" />
+                                    <span data-bind="hidden: edit, text: helper2"></span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <label>Operator 1 :</label>
+                                </td>
+                                <td>
+                                    <input id="operator1" type="text" data-bind="visible: edit, value: operator1" />
+                                    <span data-bind="hidden: edit, text: operator1"></span>
+                                </td>
+                                <td>
+									<label>Helper 2 :</label>
+                                </td>
+                                <td>
+                                    <input id="helper3" type="text" data-bind="visible: edit, value: helper3" />
+                                    <span data-bind="hidden: edit, text: helper3"></span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <label>Operator 2 :</label>
+                                </td>
+                                <td>
+                                    <input id="operator2" type="text" data-bind="visible: edit, value: operator2" />
+                                    <span data-bind="hidden: edit, text: operator2"></span>
+                                </td>
+								<td>
+									<label data-bind="visible: id">Excel File</label>
+								</td>
+								@if (User.Identity.IsAuthenticated)
+								{
+								@if (User.IsInRole("user") || User.IsInRole("admin") || User.IsInRole("Shift A") || User.IsInRole("Shift B") || User.IsInRole("Shift C") || User.IsInRole("Shift D"))
+									{
+								<td>
+									<input id="fileExcel" type="file" data-bind="visible: id" />
+									<button class="btn btn-info" data-bind="click: $root.uploadFile, visible: id">Upload File</button>
+								</td>
+									}
+								}
+                            </tr>
+                        </tbody>
+                    </table>
+                    <br />
+                    <h4 style="border-bottom: 4px solid #ddd; margin-bottom:10px;">Activity</h4>
+                    <div style="max-height: 300px; overflow:auto;">
+                        <table class="table table-striped table-responsive">
+                            <thead>
+                                <tr>
+                                    <th>Checking Equipment</th>
+                                    @*<th>Early Tank Level</th>
+                                    <th>Latest Tank Level</th>*@
+                                    <th>Time</th>
+                                    <th>Area</th>
+                                    <th>Activity</th>
+                                    <th>Note</th>
+									@if (User.Identity.IsAuthenticated)
+									{
+										@if (User.IsInRole("user") || User.IsInRole("admin") || User.IsInRole("Shift A") || User.IsInRole("Shift B") || User.IsInRole("Shift C") || User.IsInRole("Shift D"))
+										{
+                                    <th></th>
+										}
+									}
+                                </tr>
+                            </thead>
+                            <tbody data-bind="foreach: dailyReportDetail">
+                                <tr>
+                                    <td>
+                                         <select id="dropdown" class="col-xs-2 form-control" data-bind="disable: !edit(), options: $root.equipmentDetails,
+										    optionsCaption: 'Choose...',
+										    optionsText: 'equipmentName',
+										    optionsValue: 'id',
+										    value: EQDetailId">
+                                        </select>
+                                    </td>
+
+                                    @*<td>
+                                        <input id="etl" type="text" data-bind="visible: edit, value: earlyTankLevel" style="width:100%;" />
+                                        <span data-bind="hidden: edit, text: earlyTankLevel"></span>
+                                    </td>
+                                    <td>
+                                        <input id="ltl" type="text" data-bind="visible: edit, value: latestTankLevel" style="width:100%;" />
+                                        <span data-bind="hidden: edit, text: latestTankLevel"></span>
+                                    </td>*@
+                                    <td>
+										<input id="reportTime" type="time" class="timepick" data-bind="visible: edit, value: time, afterRender: $root.setTime" />
+                                        <span data-bind="hidden: edit, text: time"></span>
+                                    </td>
+                                    <td>
+                                        <input id="area" type="text" data-bind="visible: edit, value: area" style="width:100%;" />
+                                        <span data-bind="hidden: edit, text: area"></span>
+                                    </td>
+                                    <td>
+                                        <textarea id="activity" data-bind="visible: edit, value: activity"></textarea>
+                                        <span data-bind="hidden: edit, text: activity"></span>
+                                    </td>
+                                    <td>
+                                        <textarea id="note" data-bind="visible: edit, value: note"></textarea>
+                                        <span data-bind="hidden: edit, text: note"></span>
+                                    </td>
+                                    <td>
+									@if (User.Identity.IsAuthenticated)
+									{
+										@if (User.IsInRole("user") || User.IsInRole("admin")|| User.IsInRole("Shift A") || User.IsInRole("Shift B") || User.IsInRole("Shift C") || User.IsInRole("Shift D"))
+										{
+                                        <a class="btn" title="Edit" data-bind="visible: id, click: $root.editRowVisible"><i class="fa fa-edit"></i></a>
+										}
+									}
+									@if (User.Identity.IsAuthenticated)
+									{
+										@if (User.IsInRole("user") || User.IsInRole("admin"))
+										{
+                                        <a class="btn" title="Delete" data-bind="click: $root.deleteRow"><i class="fa fa-remove red"></i></a>
+										}
+									}
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <h4 style="border-bottom: 4px solid #ddd; margin-bottom:10px;">Mobile Equipment</h4>
+                    <div style="max-height: 300px; overflow:auto;">
+                        <table class="table table-striped table-responsive" style="max-height: 300px; overflow:auto;">
+                            <thead>
+                                <tr>
+                                    <th>Item</th>
+                                    <th>BBM Level</th>
+                                    <th>Condition</th>
+									@if (User.Identity.IsAuthenticated)
+									{
+										@if (User.IsInRole("user") || User.IsInRole("admin") || User.IsInRole("Shift A") || User.IsInRole("Shift B") || User.IsInRole("Shift C") || User.IsInRole("Shift D"))
+										{
+                                    <th></th>
+										}
+									}
+                                </tr>
+                            </thead>
+                            <tbody data-bind="foreach: dailyReportFooter">
+                                <tr>
+                                    <td>
+                                        <textarea id="activity" data-bind="visible: edit, value: item"></textarea>
+                                        <span data-bind="hidden: edit, text: item"></span>
+                                    </td>
+                                    <td>
+                                        <input id="ltl" type="text" data-bind="visible: edit, value: bbmLevel" style="width:100%;" />
+                                        <span data-bind="hidden: edit, text: bbmLevel"></span>
+                                    </td>
+                                    <td>
+                                        <textarea id="activity" data-bind="visible: edit, value: condition"></textarea>
+                                        <span data-bind="hidden: edit, text: condition"></span>
+                                    </td>
+                                    <td>
+									@if (User.Identity.IsAuthenticated)
+									{
+										@if (User.IsInRole("user") || User.IsInRole("admin") || User.IsInRole("Shift A") || User.IsInRole("Shift B") || User.IsInRole("Shift C") || User.IsInRole("Shift D"))
+										{	
+                                        <a class="btn" title="Edit" data-bind="visible: id, click: $root.editFooterRowVisible"><i class="fa fa-edit"></i></a>
+										}
+									}
+									@if (User.Identity.IsAuthenticated)
+									{
+										@if (User.IsInRole("user") || User.IsInRole("admin"))
+										{
+                                        <a class="btn" title="Delete" data-bind="click: $root.deleteFooterRow"><i class="fa fa-remove red"></i></a>
+										}
+									}
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+				@if (User.Identity.IsAuthenticated)
+				{
+					@if (User.IsInRole("user") || User.IsInRole("admin") || User.IsInRole("Shift A") || User.IsInRole("Shift B") || User.IsInRole("Shift C") || User.IsInRole("Shift D"))
+						{
+                <div class="modal-footer">
+								<button class="btn btn-primary" data-bind="click: $root.newRow">Add New Activity</button>
+								<button class="btn btn-info" data-bind="click: $root.newFooterRow">Add New Mobile Equipment</button>
+                    <button class="btn btn-success" data-bind="visible: id, click: $root.edit">Edit</button>
+                    <button class="btn btn-danger" data-bind="click: $root.cancel">Cancel</button>
+                    <button class="btn btn-primary" data-bind="click: $root.submitReport">Submit</button>
+                </div>
+						}
+				}
+			</div>
+		</div>
+	</div>
+
+	<div class="modal fade" role="dialog" id="viewActivity">
+		<div class="modal-dialog modal-lg">
+			<div class="modal-content" data-bind="with: dailyReport">
+				<div class="modal-header">
+					Shift Daily Report
+					<button type="button" class="col-md-2 col-sm-2 col-xs-2 pull-right close" data-dismiss="modal" style="text-align: right;">&times;</button>
+				</div>
+
+				<div class="modal-body">					
+					<h4 style="border-bottom: 4px solid #ddd; margin-bottom:10px;">Activity</h4>
+					<div>
+						<table class="table table-striped table-responsive">
+							<thead>
+								<tr>
+									<th>Checked Equipment</th>
+									@*<th>Latest Tank Level</th>*@
+									<th>Time</th>
+									<th>Area</th>
+									<th>Activity</th>
+									<th>Note</th>
+								</tr>
+							</thead>
+							<tbody data-bind="foreach: dailyReportDetail">
+								<tr>
+									<td>
+										<input id="etl" type="text" data-bind="visible: edit, value: earlyTankLevel" style="width:100%;" />
+										<span data-bind="hidden: edit, text: earlyTankLevel"></span>
+									</td>
+									@*<td>
+										<input id="ltl" type="text" data-bind="visible: edit, value: latestTankLevel" style="width:100%;" />
+										<span data-bind="hidden: edit, text: latestTankLevel"></span>
+									</td>*@
+									<td>
+										<input id="reportTime" type="time" class="timepick" data-bind="visible: edit, value: time, afterRender: $root.setTime" />
+										<span data-bind="hidden: edit, text: time"></span>
+									</td>
+									<td>
+										<input id="area" type="text" data-bind="visible: edit, value: area" style="width:100%;" />
+										<span data-bind="hidden: edit, text: area"></span>
+									</td>
+									<td>
+										<textarea id="activity" data-bind="visible: edit, value: activity"></textarea>
+										<span data-bind="hidden: edit, text: activity"></span>
+									</td>
+									<td>
+										<textarea id="note" data-bind="visible: edit, value: note"></textarea>
+										<span data-bind="hidden: edit, text: note"></span>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+					
+				</div>
+
+				<div class="modal-footer">
+					<button class="btn btn-danger" data-bind="click: $root.cancel">Close</button>
+				</div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+
+@section Scripts{
+    <script src="~/js/fpr.report.daily.js"></script>
+    <script src="https://cdn.datatables.net/searchpanes/2.2.0/js/dataTables.searchPanes.min.js"></script>
+    <script src="https://cdn.datatables.net/select/1.7.0/js/dataTables.select.min.js"></script>
+
+    
+<script>
+    // Define JavaScript variables and assign values from server-side code
+    var isAuthenticated = @Html.Raw(isAuthenticated.ToString().ToLower());
+    var isAdmin = @Html.Raw(isAdmin.ToString().ToLower());
+</script>
+}
