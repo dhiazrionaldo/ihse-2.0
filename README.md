@@ -1,20 +1,33 @@
-# Introduction 
-TODO: Give a short introduction of your project. Let this section explain the objectives or the motivation behind this project. 
+# iHSE 2.0 — Fire Protection Readiness (Web + API)
 
-# Getting Started
-TODO: Guide users through getting your code up and running on their own system. In this section you can talk about:
-1.	Installation process
-2.	Software dependencies
-3.	Latest releases
-4.	API references
+An ASP.NET Core web app and REST API for HSE (health, safety, environment) teams. They use it to track fire-protection readiness: fire equipment, safety-critical equipment (SCE) inspections, equipment damage reports, incident reports, unsafe acts and conditions, fire procedures and reminders. It is the backend for the [iHSE mobile app](https://github.com/dhiazrionaldo/ihse-2.0_mobile).
 
-# Build and Test
-TODO: Describe and show how to build your code and run the tests. 
+## Modules
 
-# Contribute
-TODO: Explain how other users and developers can contribute to make your code better. 
+| Area | API controller |
+|---|---|
+| Fire equipment and SCE equipment | `FireEquipmentController`, `SCEEquipmentController` |
+| Equipment damage | `EquipmentDamageReportController` |
+| Incidents | `IncidentReportController`, `IncidentReportNewController` |
+| Unsafe act / condition | `UnsafeActCondition` |
+| Procedures and reminders | `FireProcedureController`, `ReminderController` |
+| People, settings, reports | `HumanController`, `MasterSettingController`, `ReportController` |
 
-If you want to learn more about creating good readme files then refer the following [guidelines](https://docs.microsoft.com/en-us/azure/devops/repos/git/create-a-readme?view=azure-devops). You can also seek inspiration from the below readme files:
-- [ASP.NET Core](https://github.com/aspnet/Home)
-- [Visual Studio Code](https://github.com/Microsoft/vscode)
-- [Chakra Core](https://github.com/Microsoft/ChakraCore)
+## Tech stack
+
+C# · ASP.NET Core MVC + Web API · Entity Framework Core · ASP.NET Identity · SQL Server · Application Insights
+
+## Run locally
+
+```bash
+git clone https://github.com/dhiazrionaldo/ihse-2.0.git
+cd ihse-2.0
+# set ConnectionStrings:DefaultConnection in appsettings.Development.json
+dotnet restore
+dotnet ef database update --project FireProtectionReadiness
+dotnet run --project FireProtectionReadiness
+```
+
+## Author
+
+**Dhiaz Rionaldo**
